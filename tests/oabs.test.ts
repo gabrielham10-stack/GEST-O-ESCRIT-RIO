@@ -40,3 +40,32 @@ describe("OABs monitoradas no banco", () => {
     ).rejects.toThrow(/duplicate key|unique/);
   });
 });
+
+describe("apagar OAB", () => {
+  async function bancoComOab() {
+    const db = await criarBanco();
+    await como(db, USUARIOS.socio, `insert into oabs_monitoradas (numero, uf) values ('12345', 'CE')`);
+    const id = (await db.query<{ id: string }>(`select id from oabs_monitoradas`)).rows[0]!.id;
+    return { db, id };
+  }
+
+  it("quem tem \"config\" (sócio) apaga, e a exclusão fica na auditoria com os dados da OAB", async () => {
+    const { db, id } = await bancoComOab();
+    const r = await como(db, USUARIOS.socio, `delete from oabs_monitoradas where id = $1`, [id]);
+    expect(r.affectedRows).toBe(1);
+    const a = await db.query<{ usuario: string; antes: { numero: string; uf: string } }>(
+      `select usuario, antes from auditoria where tabela = 'oabs_monitoradas' and acao = 'DELETE'`,
+    );
+    expect(a.rows).toEqual([{ usuario: USUARIOS.socio, antes: expect.objectContaining({ numero: "12345", uf: "CE" }) }]);
+  });
+
+  it("advogado e estagiário (sem \"config\") não apagam", async () => {
+    const { db, id } = await bancoComOab();
+    for (const u of [USUARIOS.advogado, USUARIOS.estagiario]) {
+      const r = await como(db, u, `delete from oabs_monitoradas where id = $1`, [id]);
+      expect(r.affectedRows).toBe(0);
+    }
+    const n = await db.query<{ n: number }>(`select count(*)::int as n from oabs_monitoradas`);
+    expect(n.rows[0]!.n).toBe(1);
+  });
+});

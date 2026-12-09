@@ -3,7 +3,7 @@ import { lerResultadoDaBusca, mensagemDaBusca } from "@/lib/djen/buscar-agora";
 import { formatarDataHora } from "@/lib/atividades/atividades";
 import { supabaseNoServidor } from "@/lib/supabase/servidor";
 import { Topo } from "../topo";
-import { adicionarOab, buscarNoDjenAgora, desativarOab, reativarOab } from "./acoes";
+import { adicionarOab, apagarOab, buscarNoDjenAgora, desativarOab, reativarOab } from "./acoes";
 
 // OABs monitoradas pelo robô do DJEN e as últimas buscas. Toda a equipe vê; só quem tem "config" altera.
 
@@ -128,6 +128,19 @@ export default async function Oabs({
                             {o.ativo ? "Desativar" : "Reativar"}
                           </button>
                         </form>
+                        <details className="apagar-oab">
+                          <summary>Apagar</summary>
+                          <form action={apagarOab}>
+                            <input type="hidden" name="id" value={o.id} />
+                            <input type="hidden" name="confirmar" value="sim" />
+                            <p className="pequeno">
+                              Apagar a OAB {o.numero}/{o.uf}? O robô deixa de buscá-la. As tarefas já criadas continuam.
+                            </p>
+                            <button className="botao perigo" type="submit">
+                              Sim, apagar
+                            </button>
+                          </form>
+                        </details>
                       </td>
                     )}
                   </tr>

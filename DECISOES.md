@@ -2,6 +2,13 @@
 
 Cada decisão importante do projeto, com data e motivo. A mais recente fica no topo.
 
+## 2026-12-09 — Apagar OAB monitorada
+
+Pedido do Gabriel. Além de desativar, quem tem a permissão "config" pode **apagar** uma OAB (por exemplo,
+cadastrada por engano), com confirmação ("Sim, apagar"). Sem mudança no banco: a permissão de apagar já
+existia para "config", nenhuma tarefa depende da OAB (as tarefas já criadas continuam) e a exclusão fica
+na auditoria com o número e a UF apagados. Testes provam que quem não tem "config" não apaga.
+
 ## 2026-12-09 — Botão "Buscar no DJEN agora"
 
 Pedido e decisões do Gabriel: quem tem a permissão "importar" pode pedir uma busca fora dos horários;

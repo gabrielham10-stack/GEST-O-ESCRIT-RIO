@@ -43,6 +43,17 @@ export async function reativarOab(form: FormData) {
   await mudarAtivo(form, true);
 }
 
+/** Apaga a OAB (só com a confirmação). O banco só deixa quem tem "config" e guarda a exclusão na auditoria. */
+export async function apagarOab(form: FormData) {
+  const id = texto(form, "id");
+  if (!ehIdValido(id) || texto(form, "confirmar") !== "sim") redirect("/oabs");
+  const supabase = await supabaseNoServidor();
+  const { data, error } = await supabase.from("oabs_monitoradas").delete().eq("id", id).select("id");
+  if (error) voltar(codigoDoErroDaOab(error));
+  if (!data || data.length === 0) voltar("sem-permissao");
+  voltar("apagada");
+}
+
 /** Botão "Buscar no DJEN agora". O banco confere a permissão ("importar") e o intervalo de 5 minutos. */
 export async function buscarNoDjenAgora() {
   const supabase = await supabaseNoServidor();
