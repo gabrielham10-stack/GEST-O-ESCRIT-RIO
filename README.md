@@ -50,7 +50,12 @@ npm run dev         # abre o sistema em http://localhost:3000
    ```
    Isso aplica as migrations de `supabase/migrations/` exatamente como foram testadas.
 3. Copie `.env.example` para `.env.local` e preencha com as chaves do projeto.
-4. Crie sua conta no sistema e rode **uma vez** o arquivo `supabase/primeiro-socio.sql` no SQL Editor,
-   com o seu e-mail.
-
-> Até a Fase 3 (telas de login) não há como usar o sistema pelo navegador; o passo 4 fica para lá.
+4. No painel do Supabase, em **Authentication**:
+   - **Sign In / Providers → Email**: deixe ligado; **desligue "Allow new users to sign up"**
+     (ninguém cria conta sozinho).
+   - **Multi-Factor → TOTP (App Authenticator)**: deixe ligado.
+   - **Users → Add user → Create new user**: crie a sua conta (e-mail e senha).
+5. Rode **uma vez** o arquivo `supabase/primeiro-socio.sql` no SQL Editor, com o seu e-mail.
+6. Abra o sistema, entre com e-mail e senha e, no primeiro acesso, leia o QR code com o aplicativo
+   autenticador (Google Authenticator ou Microsoft Authenticator). Daí em diante, o código do aplicativo
+   é pedido a cada login. Sem ele, o banco não mostra nada.

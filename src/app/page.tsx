@@ -1,4 +1,5 @@
 import { calcularPrazo } from "@/lib/prazos/calcular";
+import { BotaoSair } from "./botao-sair";
 
 // Página provisória: mostra que o sistema está no ar e que o cálculo de prazos funciona.
 // As telas do painel (lista, quadro, prazos da semana) entram na Fase 3.
@@ -7,7 +8,10 @@ export default function Inicio() {
 
   return (
     <>
-      <div className="topo">Painel de Prazos</div>
+      <div className="topo">
+        Painel de Prazos
+        <BotaoSair />
+      </div>
       <main className="conteudo">
         <div className="cartao">
           <h1 style={{ marginTop: 0, fontSize: 22 }}>Sistema em construção</h1>

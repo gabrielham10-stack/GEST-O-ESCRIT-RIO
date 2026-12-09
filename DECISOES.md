@@ -13,6 +13,10 @@ Cada decisão importante do projeto, com data e motivo. A mais recente fica no t
 4. **Bibliotecas `@supabase/supabase-js` e `@supabase/ssr`** (oficiais do Supabase para Next.js),
    aprovadas para a tela de login, com versão fixa. Escrever o login à mão traria mais risco.
 5. **Fase 3 entregue em partes separadas:** (A) banco exige MFA, (B) tela de login, (C) lista de tarefas.
+6. **Proteção das páginas em `src/proxy.ts`.** No Next.js 16, o antigo "middleware" passou a se chamar
+   "proxy". Ele confere a assinatura do login (`getClaims`) antes de cada página e, sem a configuração do
+   Supabase, não abre nada (falha fechada). A regra de redirecionamento fica em `src/lib/auth/destino.ts`,
+   com testes próprios.
 
 ## 2026-12-09 — Fundação do sistema
 
