@@ -2,6 +2,18 @@
 
 Cada decisão importante do projeto, com data e motivo. A mais recente fica no topo.
 
+## 2026-12-09 — Botão "Buscar no DJEN agora"
+
+Pedido e decisões do Gabriel: quem tem a permissão "importar" pode pedir uma busca fora dos horários;
+intervalo mínimo de 5 minutos; botão na faixa do topo e na tela OABs monitoradas.
+
+1. **O banco aciona o robô** (função `buscar_djen_agora`, migration `20261210000003`), com a chave guardada no
+   cofre do Supabase. A chave nunca passa pelo navegador nem pela Vercel.
+2. **Sem excesso de buscas:** recusa se houver busca em andamento ou se a última (pedida ou agendada)
+   começou há menos de 5 minutos, e diz quanto falta esperar. Uma trava impede dois cliques simultâneos.
+3. **Cada pedido fica registrado** (tabela `robo_pedidos`) e aparece em Atividades, com quem pediu.
+4. Enquanto a busca roda, a faixa do topo mostra "Buscando no DJEN agora".
+
 ## 2026-12-09 — Segurança e lançamento (Fase 5)
 
 Decisões do Gabriel: Vercel gratuito e Supabase gratuito enquanto o uso for pessoal (passar para os planos

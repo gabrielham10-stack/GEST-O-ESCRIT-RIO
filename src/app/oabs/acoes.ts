@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { type CodigoOab, codigoDoErroDaOab, validarOab } from "@/lib/djen/oabs";
+import { consultaDoResultado, resultadoDaBusca } from "@/lib/djen/buscar-agora";
 import { supabaseNoServidor } from "@/lib/supabase/servidor";
 import { ehIdValido } from "@/lib/tarefas/edicao";
 
@@ -40,4 +41,11 @@ export async function desativarOab(form: FormData) {
 
 export async function reativarOab(form: FormData) {
   await mudarAtivo(form, true);
+}
+
+/** Botão "Buscar no DJEN agora". O banco confere a permissão ("importar") e o intervalo de 5 minutos. */
+export async function buscarNoDjenAgora() {
+  const supabase = await supabaseNoServidor();
+  const { error } = await supabase.rpc("buscar_djen_agora");
+  redirect(`/oabs?${consultaDoResultado(resultadoDaBusca(error))}`);
 }
