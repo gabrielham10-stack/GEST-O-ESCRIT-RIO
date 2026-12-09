@@ -2,6 +2,27 @@
 
 Cada decisão importante do projeto, com data e motivo. A mais recente fica no topo.
 
+## 2026-12-09 — Segurança e lançamento (Fase 5)
+
+Decisões do Gabriel: Vercel gratuito e Supabase gratuito enquanto o uso for pessoal (passar para os planos
+pagos quando o sistema for usado com a equipe e clientes reais); login encerrado após 8 horas sem uso.
+
+1. **Login encerrado após 8 horas sem uso, controlado pelo próprio sistema** (`src/lib/auth/inatividade.ts`
+   e `src/proxy.ts`). O Supabase só oferece isso no plano pago. A cada página aberta, a hora fica num
+   cookie protegido; sem ele, vale a hora do login gravada no token do Supabase — apagar o cookie não dá
+   passe livre. Cookie estragado ou com hora no futuro encerra o login.
+2. **Cabeçalhos de segurança em todas as páginas** (`next.config.ts`): nenhum outro site abre o sistema em
+   moldura; o navegador só conversa com o próprio sistema e com o Supabase; HTTPS obrigatório.
+   Os scripts do próprio Next.js precisam de `'unsafe-inline'`; a alternativa (nonce) não traria ganho
+   relevante aqui, já que o sistema não exibe HTML vindo de usuários.
+3. **Riscos aceitos no plano gratuito, a resolver antes do uso com clientes reais:**
+   - Supabase gratuito **não faz cópia de segurança automática** e pode **pausar** o projeto após dias
+     sem uso (o robô chama o Supabase duas vezes por dia, o que deve manter o projeto ativo; se pausar,
+     o site para de abrir e fica evidente).
+   - Vercel gratuito proíbe uso comercial pelos termos da Vercel.
+   - Sem bloqueio de senhas vazadas (recurso pago do Supabase); compensado pela senha mínima de
+     12 caracteres e pelo MFA obrigatório.
+
 ## 2026-12-09 — Robô do DJEN (Fase 4)
 
 Plano aprovado pelo Gabriel: robô no Supabase rodando em São Paulo, prazo sugerido pelo texto,
