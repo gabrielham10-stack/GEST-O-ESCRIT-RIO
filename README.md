@@ -12,7 +12,7 @@ As regras de trabalho do projeto estão em [CLAUDE.md](CLAUDE.md) e as decisões
 | 0 | Regras do escritório (papéis, fluxo, prazos) | Feita, com base no Painel de Prazos do Claude |
 | 2 | Esqueleto: projeto, cálculo de prazos e banco com permissões e auditoria | Pronta |
 | 3 | Telas: login, lista, quadro, prazos da semana, equipe, atividades | Pronta |
-| 4 | Robô do DJEN (busca diária automática) | **Em andamento**: banco, robô e telas prontos; falta publicar no Supabase e agendar |
+| 4 | Robô do DJEN (busca diária automática) | **Em andamento**: pronto e agendado no Supabase; falta cadastrar as OABs e conferir a primeira busca real |
 | 5 | Segurança, testes finais e lançamento | Depois |
 
 ### O que já existe
@@ -80,3 +80,12 @@ npm run dev         # abre o sistema em http://localhost:3000
    é pedido a cada login. Sem ele, o banco não mostra nada.
 7. Para cada pessoa da equipe: crie o login em **Users → Add user → Create new user** (senha provisória)
    e, no sistema, em **Equipe → Adicionar pessoa**, informe o mesmo e-mail, o nome e o papel.
+8. **Robô do DJEN** (já feito no projeto atual; repetir só se recriar o projeto):
+   - Publique a função `supabase/functions/robo-djen/` (`npx supabase functions deploy robo-djen --no-verify-jwt`).
+   - Em **Edge Functions → Secrets**, crie `ROBO_CHAVE` com uma chave aleatória longa
+     (ex.: `openssl rand -hex 32`).
+   - No cofre do banco (Vault), guarde `robo_djen_url` (endereço da função) e `robo_djen_chave`
+     (a mesma chave). A migration `20261210000002_agendar_robo_djen.sql` agenda o robô às 06:30 e
+     às 12:30 (Fortaleza), rodando em São Paulo, porque o DJEN bloqueia acessos de fora do Brasil.
+   - Cadastre as OABs na tela **OABs monitoradas**. A faixa no topo das telas mostra a última busca
+     e fica vermelha se algo der errado.

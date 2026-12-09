@@ -25,7 +25,10 @@ buscas às 06:30 e 12:30 (Fortaleza).
    travou ou se passou mais de 20 horas sem busca certa — sinal para conferir o DJEN à mão.
 7. **Chave própria para acionar o robô** (`ROBO_CHAVE`, guardada nos segredos do Supabase, não no
    código). A chave `service_role` fica só dentro do Supabase, nunca no navegador.
-8. **OABs cadastradas pela tela "OABs monitoradas"** por quem tem a permissão "config"; desativar em
+8. **Agendamento pelo próprio banco** (pg_cron + pg_net, migration `20261210000002`), às 09:30 e 15:30
+   UTC (06:30 e 12:30 em Fortaleza, que não tem horário de verão). O endereço e a chave do robô ficam no
+   cofre do Supabase (Vault), fora do código. A migration não faz nada num banco sem agendador (testes).
+9. **OABs cadastradas pela tela "OABs monitoradas"** por quem tem a permissão "config"; desativar em
    vez de apagar.
 
 ## 2026-12-09 — Atividades (Fase 3)
