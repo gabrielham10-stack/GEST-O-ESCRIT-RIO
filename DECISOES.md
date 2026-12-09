@@ -2,6 +2,17 @@
 
 Cada decisão importante do projeto, com data e motivo. A mais recente fica no topo.
 
+## 2026-12-09 — Tela "Nova tarefa" (Fase 3, parte D1)
+
+1. **A tela não tem campo de data do prazo.** Mostra a prévia do prazo fatal perguntando ao próprio banco
+   (`calcular_vencimento`), ou seja, a mesma regra que vai gravar.
+2. **A prévia repete a data de disponibilização por extenso (DD/MM/AAAA e dia da semana).** Navegadores
+   em inglês mostram o campo de data como mês/dia/ano; repetir a data evita digitar 04/11 achando que é 11/04.
+3. **Campos de responsável e "conferi o prazo" só aparecem para quem tem a permissão** (designar / prazo).
+   O servidor confere de novo e o banco barra de qualquer forma.
+4. **Erros do banco viram mensagens em português sem dados de clientes**; mensagens desconhecidas viram
+   um aviso genérico.
+
 ## 2026-12-09 — Prazo calculado pelo banco (Fase 3, parte D0)
 
 1. **Ninguém digita a data do prazo: o banco calcula.** Decisão do Gabriel. A pessoa informa

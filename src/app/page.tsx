@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { formatarBR } from "@/lib/prazos/datas";
 import { hojeEmFortaleza } from "@/lib/prazos/situacao";
 import { supabaseNoServidor } from "@/lib/supabase/servidor";
@@ -43,7 +44,8 @@ export default async function ListaDeTarefas({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const filtros = lerFiltros(await searchParams);
+  const parametros = await searchParams;
+  const filtros = lerFiltros(parametros);
   const supabase = await supabaseNoServidor();
 
   const { data: login } = await supabase.auth.getClaims();
@@ -88,8 +90,18 @@ export default async function ListaDeTarefas({
       <main className="conteudo largo">
         <div className="cabecalho-lista">
           <h1 className="titulo">Tarefas</h1>
-          <span className="mut">Hoje: {formatarBR(hoje)}</span>
+          <span className="mut">
+            Hoje: {formatarBR(hoje)}
+            <Link className="botao link-botao" href="/tarefas/nova">
+              Nova tarefa
+            </Link>
+          </span>
         </div>
+        {parametros.criada === "1" && (
+          <p className="cartao sucesso" role="status">
+            Tarefa criada. O prazo fatal foi calculado pelo sistema.
+          </p>
+        )}
 
         <form className="filtros cartao" method="get">
           <label>

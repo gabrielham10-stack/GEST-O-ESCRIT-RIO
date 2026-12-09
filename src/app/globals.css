@@ -50,7 +50,7 @@ body {
 .titulo { margin: 0 0 12px; font-size: 20px; }
 .pequeno { font-size: 13px; }
 .campo { display: block; margin-bottom: 12px; font-weight: 600; font-size: 14px; }
-.campo input {
+.campo input:not([type=checkbox]), .campo select, .campo textarea {
   display: block; width: 100%; margin-top: 4px; padding: 8px 10px;
   font: inherit; font-weight: 400; color: var(--ink); background: var(--card);
   border: 1px solid var(--ln); border-radius: 4px;
@@ -61,3 +61,17 @@ body {
 .erro { color: light-dark(#a61b1b, #ff8a8a); font-weight: 600; }
 .qrcode { display: block; margin: 8px 0; background: #fff; padding: 8px; border-radius: 4px; }
 code { font-size: 13px; word-break: break-all; }
+
+/* Formulário de tarefa */
+fieldset.cartao { margin: 0 0 12px; }
+legend { font-weight: 700; padding: 0 6px; }
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0 16px; }
+.grade .inteiro { grid-column: 1 / -1; }
+.campo textarea { resize: vertical; }
+.campo .erro { display: block; margin-top: 2px; }
+.marcar { font-weight: 600; }
+.marcar input { margin-right: 6px; }
+.marcar .mut { display: block; font-weight: 400; }
+.previa { background: var(--bg); border: 1px solid var(--ln); border-radius: 4px; padding: 10px 14px; margin-bottom: 12px; }
+.link-botao { display: inline-block; margin-left: 16px; text-decoration: none; font-size: 14px; padding: 7px 14px; }
+.sucesso { color: light-dark(#17602b, #8fe0a3); font-weight: 600; }
