@@ -10,8 +10,8 @@ As regras de trabalho do projeto estão em [CLAUDE.md](CLAUDE.md) e as decisões
 | Fase | O que é | Situação |
 | --- | --- | --- |
 | 0 | Regras do escritório (papéis, fluxo, prazos) | Feita, com base no Painel de Prazos do Claude |
-| 2 | Esqueleto: projeto, cálculo de prazos e banco com permissões e auditoria | **Pronta nesta entrega** |
-| 3 | Telas: login, lista, quadro, prazos da semana, equipe, atividades | Próxima |
+| 2 | Esqueleto: projeto, cálculo de prazos e banco com permissões e auditoria | Pronta |
+| 3 | Telas: login, lista, quadro, prazos da semana, equipe, atividades | **Em andamento**: login com MFA, lista, quadro, criar e editar tarefas, prazos da semana, equipe e atividades prontos |
 | 4 | Robô do DJEN (busca diária automática) | Depois |
 | 5 | Segurança, testes finais e lançamento | Depois |
 
@@ -25,8 +25,23 @@ As regras de trabalho do projeto estão em [CLAUDE.md](CLAUDE.md) e as decisões
   - As permissões valem no banco: estagiário não finaliza, não altera prazo, não designa e não exclui,
     nem usando ferramentas técnicas.
   - Toda alteração é registrada automaticamente na auditoria, com o antes e o depois; ninguém apaga.
-- **Testes automáticos** (`tests/`): 44 testes, incluindo cada regra de permissão e cada caso de prazo
-  contado à mão.
+- **Login com MFA**: e-mail e senha + código do aplicativo autenticador, obrigatório para todos.
+  O banco também exige o MFA: só a senha não dá acesso a nada.
+- **Lista de tarefas** (tela inicial, somente leitura): prazo mais próximo primeiro, destaque para vencidos,
+  vencendo hoje e em até 3 dias úteis, prazo não conferido marcado como sugestão, filtros por situação,
+  responsável e busca por processo ou cliente.
+- **Prazo calculado pelo banco**: ninguém digita a data do prazo; ajuste manual só por sócio/advogado,
+  com motivo registrado na auditoria.
+- **Criar e editar tarefas**: nova tarefa com prévia do prazo calculado; na tela da tarefa, etapa e
+  anotações, conferir o prazo, ajuste manual, designar, finalizar/reabrir e excluir — cada papel vê só
+  o que pode fazer.
+- **Prazos da semana**: vencidos e cada dia dos próximos 7 dias, com filtro "Só os meus".
+- **Quadro**: tarefas abertas em colunas por etapa, com filtro "Só os meus".
+- **Equipe**: adicionar pessoa (login criado antes no painel do Supabase), papel, ajustes de permissão, desativar/reativar.
+- **Atividades**: histórico da auditoria (quem fez o quê e quando), com filtros e histórico por tarefa.
+- **Testes automáticos** (`tests/`): 181 testes, incluindo cada regra de permissão, o MFA no banco, cada caso
+  de prazo contado à mão, o cálculo do banco igual ao do código em 4.368 combinações e o que cada papel
+  vê na tela.
 
 ## Como rodar no seu computador (opcional)
 
@@ -50,7 +65,14 @@ npm run dev         # abre o sistema em http://localhost:3000
    ```
    Isso aplica as migrations de `supabase/migrations/` exatamente como foram testadas.
 3. Copie `.env.example` para `.env.local` e preencha com as chaves do projeto.
-4. Crie sua conta no sistema e rode **uma vez** o arquivo `supabase/primeiro-socio.sql` no SQL Editor,
-   com o seu e-mail.
-
-> Até a Fase 3 (telas de login) não há como usar o sistema pelo navegador; o passo 4 fica para lá.
+4. No painel do Supabase, em **Authentication**:
+   - **Sign In / Providers → Email**: deixe ligado; **desligue "Allow new users to sign up"**
+     (ninguém cria conta sozinho).
+   - **Multi-Factor → TOTP (App Authenticator)**: deixe ligado.
+   - **Users → Add user → Create new user**: crie a sua conta (e-mail e senha).
+5. Rode **uma vez** o arquivo `supabase/primeiro-socio.sql` no SQL Editor, com o seu e-mail.
+6. Abra o sistema, entre com e-mail e senha e, no primeiro acesso, leia o QR code com o aplicativo
+   autenticador (Google Authenticator ou Microsoft Authenticator). Daí em diante, o código do aplicativo
+   é pedido a cada login. Sem ele, o banco não mostra nada.
+7. Para cada pessoa da equipe: crie o login em **Users → Add user → Create new user** (senha provisória)
+   e, no sistema, em **Equipe → Adicionar pessoa**, informe o mesmo e-mail, o nome e o papel.

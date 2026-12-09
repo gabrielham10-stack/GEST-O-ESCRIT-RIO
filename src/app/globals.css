@@ -14,7 +14,104 @@ body {
   color: var(--ink);
   font: 15px/1.5 system-ui, "Segoe UI", sans-serif;
 }
-.topo { background: var(--bar); color: #fff; padding: 14px 20px; font-weight: 700; font-size: 18px; }
+.topo { background: var(--bar); color: #fff; padding: 14px 20px; font-weight: 700; font-size: 18px; display: flex; align-items: center; justify-content: space-between; }
 .conteudo { max-width: 860px; margin: 24px auto; padding: 0 16px; }
 .cartao { background: var(--card); border: 1px solid var(--ln); border-radius: 4px; padding: 16px 20px; margin-bottom: 12px; }
 .mut { color: var(--mut); }
+
+/* Lista de tarefas */
+.largo { max-width: 1200px; }
+.cabecalho-lista { display: flex; align-items: baseline; justify-content: space-between; }
+.filtros { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.filtros label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+.filtros select, .filtros input {
+  padding: 7px 8px; font: inherit; font-weight: 400; color: var(--ink); background: var(--card);
+  border: 1px solid var(--ln); border-radius: 4px;
+}
+.filtros .busca { flex: 1; min-width: 200px; }
+.sem-padding { padding: 0; overflow-x: auto; }
+.vazio { padding: 16px 20px; margin: 0; }
+.tabela { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tabela th { text-align: left; padding: 9px 10px; border-bottom: 2px solid var(--ln); color: var(--mut); font-size: 12px; text-transform: uppercase; }
+.tabela td { padding: 9px 10px; border-bottom: 1px solid var(--ln); vertical-align: top; }
+.nowrap { white-space: nowrap; }
+.sugestao { font-size: 12px; color: light-dark(#8a5a00, #f0c060); font-weight: 600; }
+.nao-conferido { color: light-dark(#8a5a00, #f0c060); }
+.nivel-vencido { background: light-dark(#fbe3e3, #3a1c1f); }
+.nivel-vencido .situacao { color: light-dark(#a61b1b, #ff8a8a); font-weight: 700; }
+.nivel-hoje { background: light-dark(#fdebd3, #3a2a17); }
+.nivel-hoje .situacao { color: light-dark(#a14b00, #ffb366); font-weight: 700; }
+.nivel-proximo { background: light-dark(#fff7d6, #33301a); }
+.nivel-proximo .situacao { color: light-dark(#7a5d00, #f0d060); font-weight: 600; }
+.nivel-finalizada { color: var(--mut); }
+
+/* Login */
+.estreito { max-width: 420px; }
+.titulo { margin: 0 0 12px; font-size: 20px; }
+.pequeno { font-size: 13px; }
+.campo { display: block; margin-bottom: 12px; font-weight: 600; font-size: 14px; }
+.campo input:not([type=checkbox]), .campo select, .campo textarea {
+  display: block; width: 100%; margin-top: 4px; padding: 8px 10px;
+  font: inherit; font-weight: 400; color: var(--ink); background: var(--card);
+  border: 1px solid var(--ln); border-radius: 4px;
+}
+.botao { background: var(--bar); color: #fff; border: 0; border-radius: 4px; padding: 9px 18px; font: inherit; font-weight: 600; cursor: pointer; }
+.botao:disabled { opacity: .6; cursor: default; }
+.sair { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.6); border-radius: 4px; padding: 4px 12px; font: inherit; font-size: 14px; font-weight: 400; cursor: pointer; }
+.erro { color: light-dark(#a61b1b, #ff8a8a); font-weight: 600; }
+.qrcode { display: block; margin: 8px 0; background: #fff; padding: 8px; border-radius: 4px; }
+code { font-size: 13px; word-break: break-all; }
+
+/* Formulário de tarefa */
+fieldset.cartao { margin: 0 0 12px; }
+legend { font-weight: 700; padding: 0 6px; }
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0 16px; }
+.grade .inteiro { grid-column: 1 / -1; }
+.campo textarea { resize: vertical; }
+.campo .erro { display: block; margin-top: 2px; }
+.marcar { font-weight: 600; }
+.marcar input { margin-right: 6px; }
+.marcar .mut { display: block; font-weight: 400; }
+.previa { background: var(--bg); border: 1px solid var(--ln); border-radius: 4px; padding: 10px 14px; margin-bottom: 12px; }
+.link-botao { display: inline-block; margin-left: 16px; text-decoration: none; font-size: 14px; padding: 7px 14px; }
+.sucesso { color: light-dark(#17602b, #8fe0a3); font-weight: 600; }
+
+/* Tela da tarefa */
+.subtitulo { margin: 0 0 8px; font-size: 16px; }
+.prazo-grande { font-size: 18px; margin: 4px 0 8px; }
+.dados { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 16px; margin: 8px 0 12px; }
+.dado { margin-bottom: 8px; }
+.pre { white-space: pre-wrap; }
+.botoes { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.linha { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+.linha .campo { min-width: 240px; }
+.linha .botao { margin-bottom: 12px; }
+.detalhes { margin-top: 10px; }
+.detalhes summary { cursor: pointer; font-weight: 600; color: var(--bar); margin-bottom: 8px; }
+.botao.secundario { background: var(--card); color: var(--ink); border: 1px solid var(--ln); }
+.botao.perigo { background: #a61b1b; }
+
+/* Menu e prazos da semana */
+.menu { display: inline-flex; gap: 4px; margin-left: 24px; font-size: 15px; font-weight: 400; }
+.menu a { color: #fff; text-decoration: none; padding: 4px 10px; border-radius: 4px; opacity: .85; }
+.menu a.ativo, .menu a:hover { background: rgba(255,255,255,.15); opacity: 1; }
+.dia { padding-top: 12px; padding-bottom: 12px; }
+.itens { margin: 0; padding-left: 18px; }
+.itens li { margin: 4px 0; }
+.sugestao.inline { display: inline; margin-left: 6px; }
+.sem-margem { margin: 0; }
+
+/* Quadro por etapa */
+.quadro { display: grid; grid-template-columns: repeat(4, minmax(220px, 1fr)); gap: 12px; align-items: start; overflow-x: auto; }
+.coluna { background: var(--card); border: 1px solid var(--ln); border-radius: 4px; padding: 10px; }
+.coluna .subtitulo { margin: 0 0 8px; }
+.ficha { padding: 8px 10px; margin-bottom: 8px; font-size: 14px; }
+.ficha > div { margin-top: 2px; }
+
+/* Equipe */
+.opcao { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; }
+
+/* Atividades */
+.mudancas { margin: 0; padding-left: 16px; }
+.mudancas li { margin: 2px 0; overflow-wrap: anywhere; }
+.sem-quebra { white-space: nowrap; }

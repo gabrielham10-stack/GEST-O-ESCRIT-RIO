@@ -2,10 +2,154 @@
 
 Cada decisão importante do projeto, com data e motivo. A mais recente fica no topo.
 
+## 2026-12-09 — Atividades (Fase 3)
+
+1. **Só leitura da auditoria**, do mais recente para o mais antigo, 50 por página. Sem mudança no banco:
+   a auditoria já era visível a toda a equipe (com MFA) e continua sem UPDATE/DELETE para ninguém.
+2. **Frases simples** ("Conferiu o prazo", "Ajustou o prazo à mão", "Desativou"...) e só os campos que
+   mudaram, com "antes → depois". Campos internos (atualizado_em, criado_em, id) não aparecem.
+   Ao criar ou excluir uma tarefa, mostra o essencial (processo, cliente, prazo...); o resto segue gravado.
+3. Textos longos (teor, notas) aparecem cortados em 200 caracteres. Horários em Fortaleza.
+4. Filtros por tipo (tarefas, equipe, configurações) e por quem fez; na tela da tarefa, link
+   "Ver o histórico desta tarefa".
+
+## 2026-12-09 — Equipe (Fase 3)
+
+Plano aprovado pelo Gabriel, com as 4 proteções (migration `20261209000005_protecoes_da_equipe.sql`).
+
+1. **Login criado no painel do Supabase, pessoa adicionada pela tela.** O sistema não cria logins:
+   isso exigiria a chave `service_role` no servidor, e o e-mail gratuito do Supabase só chega a membros
+   do projeto no Supabase. O sócio cria o login (Authentication → Users → Add user, senha provisória) e
+   adiciona a pessoa na tela Equipe pelo e-mail (função `adicionar_a_equipe`).
+2. **Sempre pelo menos um sócio ativo** — nem o administrador do banco desativa, rebaixa ou apaga o último.
+   Uma trava (advisory lock) impede que dois sócios se desativem ao mesmo tempo.
+3. **Ninguém altera o próprio papel, ajustes ou situação.** Pode corrigir o próprio nome.
+4. **Só sócio cria, altera, promove ou rebaixa sócio**, mesmo que um advogado tenha a permissão "equipe".
+5. **Ajustes individuais só com permissões existentes e valores sim/não** (antes, um erro de digitação
+   no ajuste podia quebrar a verificação de permissões).
+6. **E-mails só para quem gerencia a equipe** (função `emails_da_equipe`); os demais veem nome, papel e situação.
+7. Na tela, cada permissão tem três opções: padrão do papel, permitir, proibir. A tabela de padrões da
+   tela é conferida por teste contra a função `permissao` do banco.
+
+## 2026-12-09 — Quadro por etapa (Fase 3)
+
+1. **Uma coluna por etapa** (A elaborar → Em elaboração → Em revisão → Protocolar), só tarefas abertas.
+   Dentro da coluna, prazo mais próximo no alto e sem prazo no fim (mesma ordem da lista).
+2. **Somente leitura.** Para mudar a etapa, abre-se a tarefa ("Andamento"), que já passa pelas
+   permissões e pela auditoria. Sem arrastar cartões: evita mudança acidental e não exige biblioteca nova.
+3. **Nenhuma tarefa some**: etapa fora da lista (o banco já impede) ganharia coluna própria.
+4. Mesmas cores de urgência e marcas "conferir" / "ajustado à mão" da lista; filtro "Só os meus".
+
+## 2026-12-09 — Prazos da semana (Fase 3)
+
+1. **Janela de 7 dias corridos, contando hoje**, mais todos os vencidos (de qualquer data) no topo.
+   Dias sem prazo aparecem como "Nenhum prazo", para mostrar que o dia está livre; fins de semana e
+   feriados são indicados.
+2. **Só tarefas abertas.** Prazo não conferido aparece com "conferir"; ajuste manual, com "ajustado à mão".
+3. **Filtro "Só os meus"** (tarefas em que a pessoa é responsável).
+4. **Menu no topo** (Tarefas / Prazos da semana) compartilhado pelas telas internas (`src/app/topo.tsx`).
+
+## 2026-12-09 — Tela da tarefa: abrir e editar (Fase 3, parte D2)
+
+1. **Cada papel vê só os botões que pode usar** (`src/lib/tarefas/edicao.ts`, com testes por papel):
+   estagiário muda etapa e anotações; quem tem "prazo" confere, corrige os dados do prazo e ajusta à mão;
+   quem tem "designar" troca o responsável; quem tem "finalizar" finaliza e reabre; só o sócio exclui.
+   Tarefa finalizada não se edita (só reabre). O banco continua barrando tudo por conta própria.
+2. **"Conferi" confirma exatamente a data mostrada na tela.** Se outra pessoa mudou o prazo nesse
+   meio-tempo, nada é gravado e a tela avisa. O botão traz a data ("Conferi: o prazo é DD/MM/AAAA").
+3. **Data do ajuste manual digitada como texto DD/MM/AAAA**, não no calendário do navegador, para não
+   haver troca de dia e mês em navegadores em inglês. Datas inexistentes são recusadas.
+4. **Ação negada pelo banco é detectada.** Quando as regras de acesso negam, o banco não dá erro — só não
+   altera nada; a tela confere quantas linhas mudaram e avisa "Seu papel não permite".
+5. **Mensagens da tela vêm de uma lista fixa** (código na barra de endereço), nunca texto livre nem dados
+   de clientes.
+6. **Excluir exige marcar uma confirmação**, e a exclusão fica na auditoria.
+
+## 2026-12-09 — Teste no Supabase real e correção de "conferido por"
+
+1. **Testes no banco real são feitos dentro de um bloco desfeito no final (rollback).** Pessoas e
+   tarefas fictícias existem só durante o teste; nada fica gravado — nem na auditoria, que não pode
+   ser apagada. Contagens conferidas antes e depois.
+2. **Falha encontrada e corrigida:** tarefa criada já como "prazo conferido" ficava sem o registro de
+   quem conferiu, e dava para trocar esse nome sem conferir de novo. Agora o banco preenche "conferido
+   por" sozinho, com quem está logado, e ninguém edita esse campo (migration
+   `20261209000004_registrar_quem_conferiu.sql`, aprovada pelo Gabriel, aplicada no Supabase real).
+
+## 2026-12-09 — Tela "Nova tarefa" (Fase 3, parte D1)
+
+1. **A tela não tem campo de data do prazo.** Mostra a prévia do prazo fatal perguntando ao próprio banco
+   (`calcular_vencimento`), ou seja, a mesma regra que vai gravar.
+2. **A prévia repete a data de disponibilização por extenso (DD/MM/AAAA e dia da semana).** Navegadores
+   em inglês mostram o campo de data como mês/dia/ano; repetir a data evita digitar 04/11 achando que é 11/04.
+3. **Campos de responsável e "conferi o prazo" só aparecem para quem tem a permissão** (designar / prazo).
+   O servidor confere de novo e o banco barra de qualquer forma.
+4. **Erros do banco viram mensagens em português sem dados de clientes**; mensagens desconhecidas viram
+   um aviso genérico.
+
+## 2026-12-09 — Prazo calculado pelo banco (Fase 3, parte D0)
+
+1. **Ninguém digita a data do prazo: o banco calcula.** Decisão do Gabriel. A pessoa informa
+   disponibilização no DJEN, quantidade de dias, contagem e se o recesso suspende; o banco calcula
+   (migration `20261209000003_prazo_calculado_no_banco.sql`). Vale também para o robô do DJEN.
+   Refina a decisão 6 da Fundação: o prazo fatal deixa de ser digitado e passa a ser o calculado.
+2. **Ajuste manual só em caso excepcional, por sócio/advogado, com motivo obrigatório** (ex.: prazo em
+   dobro, portaria). O motivo e quem ajustou ficam na auditoria; a sugestão do cálculo continua guardada.
+   Tirar o motivo volta ao prazo calculado. Estagiário não ajusta, nem com permissão extra de finalizar.
+3. **Mudou o prazo fatal, volta a "conferir".** Recalcular (ex.: corrigir os dias) ou ajustar à mão
+   desfaz a conferência anterior.
+4. **O cálculo do banco é provado igual ao do código** (`src/lib/prazos/calcular.ts`) em 4.368
+   combinações (out/2026 a mar/2027, com feriados e recesso). Um teste antigo do robô digitava
+   28/01/2027 para 15 dias úteis a partir de 03/12/2026; o correto, contado à mão, é 27/01/2027 —
+   o teste passou a não digitar a data, mantendo o que ele confere.
+5. **Feriado cadastrado depois não altera tarefas já criadas sozinho**; o prazo só é recalculado quando
+   alguém corrige os dados do prazo. (Recalcular em massa fica para uma etapa futura, se for desejado.)
+
+## 2026-12-09 — Lista de tarefas (Fase 3, parte C)
+
+1. **"Dias úteis restantes" nunca exageram o tempo disponível.** Não contam fins de semana, feriados
+   (da tabela `feriados`) nem dias do recesso de 20/12 a 20/01. Na dúvida, a tela parece mais urgente.
+   Destaque: vencido (vermelho), vence hoje (laranja), até 3 dias úteis (amarelo).
+2. **Prazo sem conferência aparece como "sugestão — conferir".** Se ainda não há prazo fatal adotado, a
+   lista mostra (e ordena por) o vencimento sugerido pelo cálculo, sempre marcado como não conferido.
+3. **"Hoje" é calculado no fuso de Fortaleza**, para a virada do dia não depender do servidor.
+4. **Lista somente leitura nesta etapa.** Criar, editar e finalizar tarefas vêm em pedido separado.
+   Os dados são lidos com o login da própria pessoa; o banco (RLS) decide o que aparece. Se a leitura
+   falhar, a tela avisa para não confiar nela, em vez de mostrar lista incompleta.
+
+## 2026-12-09 — Projeto Supabase real e região
+
+1. **Banco fica nos EUA (us-west-2), substituindo a decisão 2 da Fundação (São Paulo).** O projeto
+   Supabase (`ggjbnatdshusbrbuyitd`) foi criado em us-west-2 e o Gabriel decidiu mantê-lo lá; a região não
+   pode ser trocada depois. Riscos aceitos e a acompanhar: (a) dados de clientes armazenados fora do Brasil
+   (avaliar cláusulas de transferência internacional da LGPD); (b) a API do DJEN pode recusar acessos de IP
+   estrangeiro — a verificar na Fase 4; se recusar, o robô terá de rodar a partir do Brasil.
+2. **Migrations aplicadas pela API de administração do Supabase**, a pedido do Gabriel, em vez do
+   `npx supabase db push` no computador dele. Foram aplicados exatamente os arquivos de
+   `supabase/migrations/`, num bloco único (tudo ou nada), e registrados no histórico do Supabase
+   (`supabase_migrations.schema_migrations`), para que um `db push` futuro não os aplique de novo.
+3. **Cadastro livre desligado no Supabase** ("Allow new users to sign up" desmarcado): contas só são
+   criadas pelo painel.
+
+## 2026-12-09 — Fase 3: login e lista de tarefas (plano aprovado)
+
+1. **MFA obrigatório para todos, exigido pelo banco.** Só quem entrou com senha + código do aplicativo
+   autenticador (`aal2` no token do Supabase) é tratado como membro da equipe (migration
+   `20261209000002_exigir_mfa.sql`). Motivo: uma senha vazada sozinha não pode dar acesso a prazos e
+   dados de clientes, nem por fora das telas.
+2. **MFA por aplicativo autenticador (TOTP), não SMS.** Gratuito no Supabase e mais seguro que SMS.
+3. **Login por e-mail e senha**, sem "link mágico" e sem cadastro livre: contas são criadas pelo sócio.
+4. **Bibliotecas `@supabase/supabase-js` e `@supabase/ssr`** (oficiais do Supabase para Next.js),
+   aprovadas para a tela de login, com versão fixa. Escrever o login à mão traria mais risco.
+5. **Fase 3 entregue em partes separadas:** (A) banco exige MFA, (B) tela de login, (C) lista de tarefas.
+6. **Proteção das páginas em `src/proxy.ts`.** No Next.js 16, o antigo "middleware" passou a se chamar
+   "proxy". Ele confere a assinatura do login (`getClaims`) antes de cada página e, sem a configuração do
+   Supabase, não abre nada (falha fechada). A regra de redirecionamento fica em `src/lib/auth/destino.ts`,
+   com testes próprios.
+
 ## 2026-12-09 — Fundação do sistema
 
 1. **Tecnologia: Next.js + TypeScript + Supabase.** Ferramentas maduras, muito usadas e com documentação farta. Supabase reúne banco (Postgres), login com MFA e agendador num só serviço, reduzindo peças a manter.
-2. **Banco na região São Paulo (sa-east-1).** Dados no Brasil (LGPD) e acesso à API do DJEN a partir de IP brasileiro.
+2. **Banco na região São Paulo (sa-east-1).** *(Substituída em 2026-12-09: o projeto real ficou nos EUA — ver acima.)* Dados no Brasil (LGPD) e acesso à API do DJEN a partir de IP brasileiro.
 3. **Permissões no banco (RLS), não só na tela.** Uma pessoa com conhecimento técnico não consegue burlar o que o papel dela não permite.
 4. **Papéis: sócio, advogado, estagiário, com ajustes individuais.** Mesma lógica do Painel de Prazos usado no Claude, para a migração ser natural. Quem não tem papel não tem acesso.
 5. **Auditoria preenchida por trigger, sem UPDATE/DELETE.** O registro de atividades não depende do código das telas e ninguém consegue apagá-lo pelo sistema.
