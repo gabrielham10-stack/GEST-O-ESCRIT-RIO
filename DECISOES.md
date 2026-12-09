@@ -2,6 +2,24 @@
 
 Cada decisão importante do projeto, com data e motivo. A mais recente fica no topo.
 
+## 2026-12-09 — Equipe (Fase 3)
+
+Plano aprovado pelo Gabriel, com as 4 proteções (migration `20261209000005_protecoes_da_equipe.sql`).
+
+1. **Login criado no painel do Supabase, pessoa adicionada pela tela.** O sistema não cria logins:
+   isso exigiria a chave `service_role` no servidor, e o e-mail gratuito do Supabase só chega a membros
+   do projeto no Supabase. O sócio cria o login (Authentication → Users → Add user, senha provisória) e
+   adiciona a pessoa na tela Equipe pelo e-mail (função `adicionar_a_equipe`).
+2. **Sempre pelo menos um sócio ativo** — nem o administrador do banco desativa, rebaixa ou apaga o último.
+   Uma trava (advisory lock) impede que dois sócios se desativem ao mesmo tempo.
+3. **Ninguém altera o próprio papel, ajustes ou situação.** Pode corrigir o próprio nome.
+4. **Só sócio cria, altera, promove ou rebaixa sócio**, mesmo que um advogado tenha a permissão "equipe".
+5. **Ajustes individuais só com permissões existentes e valores sim/não** (antes, um erro de digitação
+   no ajuste podia quebrar a verificação de permissões).
+6. **E-mails só para quem gerencia a equipe** (função `emails_da_equipe`); os demais veem nome, papel e situação.
+7. Na tela, cada permissão tem três opções: padrão do papel, permitir, proibir. A tabela de padrões da
+   tela é conferida por teste contra a função `permissao` do banco.
+
 ## 2026-12-09 — Quadro por etapa (Fase 3)
 
 1. **Uma coluna por etapa** (A elaborar → Em elaboração → Em revisão → Protocolar), só tarefas abertas.

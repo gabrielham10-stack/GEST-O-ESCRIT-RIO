@@ -11,7 +11,7 @@ As regras de trabalho do projeto estão em [CLAUDE.md](CLAUDE.md) e as decisões
 | --- | --- | --- |
 | 0 | Regras do escritório (papéis, fluxo, prazos) | Feita, com base no Painel de Prazos do Claude |
 | 2 | Esqueleto: projeto, cálculo de prazos e banco com permissões e auditoria | Pronta |
-| 3 | Telas: login, lista, quadro, prazos da semana, equipe, atividades | **Em andamento**: login com MFA, lista, quadro, criar e editar tarefas e prazos da semana prontos |
+| 3 | Telas: login, lista, quadro, prazos da semana, equipe, atividades | **Em andamento**: login com MFA, lista, quadro, criar e editar tarefas, prazos da semana e equipe prontos |
 | 4 | Robô do DJEN (busca diária automática) | Depois |
 | 5 | Segurança, testes finais e lançamento | Depois |
 
@@ -37,7 +37,8 @@ As regras de trabalho do projeto estão em [CLAUDE.md](CLAUDE.md) e as decisões
   o que pode fazer.
 - **Prazos da semana**: vencidos e cada dia dos próximos 7 dias, com filtro "Só os meus".
 - **Quadro**: tarefas abertas em colunas por etapa, com filtro "Só os meus".
-- **Testes automáticos** (`tests/`): 140 testes, incluindo cada regra de permissão, o MFA no banco, cada caso
+- **Equipe**: adicionar pessoa (login criado antes no painel do Supabase), papel, ajustes de permissão, desativar/reativar.
+- **Testes automáticos** (`tests/`): 170 testes, incluindo cada regra de permissão, o MFA no banco, cada caso
   de prazo contado à mão, o cálculo do banco igual ao do código em 4.368 combinações e o que cada papel
   vê na tela.
 
@@ -72,3 +73,5 @@ npm run dev         # abre o sistema em http://localhost:3000
 6. Abra o sistema, entre com e-mail e senha e, no primeiro acesso, leia o QR code com o aplicativo
    autenticador (Google Authenticator ou Microsoft Authenticator). Daí em diante, o código do aplicativo
    é pedido a cada login. Sem ele, o banco não mostra nada.
+7. Para cada pessoa da equipe: crie o login em **Users → Add user → Create new user** (senha provisória)
+   e, no sistema, em **Equipe → Adicionar pessoa**, informe o mesmo e-mail, o nome e o papel.

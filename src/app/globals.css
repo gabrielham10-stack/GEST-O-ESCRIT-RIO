@@ -107,3 +107,6 @@ legend { font-weight: 700; padding: 0 6px; }
 .coluna .subtitulo { margin: 0 0 8px; }
 .ficha { padding: 8px 10px; margin-bottom: 8px; font-size: 14px; }
 .ficha > div { margin-top: 2px; }
+
+/* Equipe */
+.opcao { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; }
