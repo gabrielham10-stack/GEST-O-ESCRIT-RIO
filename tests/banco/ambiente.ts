@@ -45,10 +45,25 @@ export async function criarBanco(): Promise<PGlite> {
   return db;
 }
 
-/** Executa um comando como um usuário logado, com as mesmas restrições que ele teria no sistema. */
+/** Nível do login: "aal1" = só senha; "aal2" = senha + código do aplicativo autenticador (MFA). */
+export type NivelLogin = "aal1" | "aal2";
+
+/**
+ * Executa um comando como um usuário logado, com as mesmas restrições que ele teria no sistema.
+ * Por padrão, o login é completo (com MFA); use `comoSemMfa` para simular quem entrou só com a senha.
+ */
 export async function como<T>(db: PGlite, usuario: Usuario, sql: string, params: unknown[] = []) {
+  return comoComNivel<T>(db, usuario, "aal2", sql, params);
+}
+
+/** Executa como alguém que digitou a senha certa, mas ainda não passou pelo MFA. */
+export async function comoSemMfa<T>(db: PGlite, usuario: Usuario, sql: string, params: unknown[] = []) {
+  return comoComNivel<T>(db, usuario, "aal1", sql, params);
+}
+
+async function comoComNivel<T>(db: PGlite, usuario: Usuario, aal: NivelLogin, sql: string, params: unknown[]) {
   await db.exec(`set role authenticated`);
-  await db.query(`select set_config('request.jwt.claims', $1, false)`, [JSON.stringify({ sub: usuario })]);
+  await db.query(`select set_config('request.jwt.claims', $1, false)`, [JSON.stringify({ sub: usuario, aal })]);
   try {
     return await db.query<T>(sql, params);
   } finally {

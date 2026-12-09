@@ -2,6 +2,18 @@
 
 Cada decisão importante do projeto, com data e motivo. A mais recente fica no topo.
 
+## 2026-12-09 — Fase 3: login e lista de tarefas (plano aprovado)
+
+1. **MFA obrigatório para todos, exigido pelo banco.** Só quem entrou com senha + código do aplicativo
+   autenticador (`aal2` no token do Supabase) é tratado como membro da equipe (migration
+   `20261209000002_exigir_mfa.sql`). Motivo: uma senha vazada sozinha não pode dar acesso a prazos e
+   dados de clientes, nem por fora das telas.
+2. **MFA por aplicativo autenticador (TOTP), não SMS.** Gratuito no Supabase e mais seguro que SMS.
+3. **Login por e-mail e senha**, sem "link mágico" e sem cadastro livre: contas são criadas pelo sócio.
+4. **Bibliotecas `@supabase/supabase-js` e `@supabase/ssr`** (oficiais do Supabase para Next.js),
+   aprovadas para a tela de login, com versão fixa. Escrever o login à mão traria mais risco.
+5. **Fase 3 entregue em partes separadas:** (A) banco exige MFA, (B) tela de login, (C) lista de tarefas.
+
 ## 2026-12-09 — Fundação do sistema
 
 1. **Tecnologia: Next.js + TypeScript + Supabase.** Ferramentas maduras, muito usadas e com documentação farta. Supabase reúne banco (Postgres), login com MFA e agendador num só serviço, reduzindo peças a manter.

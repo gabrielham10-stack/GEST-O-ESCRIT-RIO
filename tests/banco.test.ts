@@ -1,6 +1,6 @@
 import type { PGlite } from "@electric-sql/pglite";
 import { beforeEach, describe, expect, it } from "vitest";
-import { USUARIOS, como, comoServidor, criarBanco } from "./banco/ambiente";
+import { USUARIOS, como, comoSemMfa, comoServidor, criarBanco } from "./banco/ambiente";
 
 // Estes testes provam que as regras valem NO BANCO: mesmo alguém com conhecimento técnico,
 // fora das telas, não consegue fazer o que o papel dele não permite.
@@ -56,6 +56,41 @@ describe("acesso", () => {
     await db.exec(`set role anon`);
     await expect(db.query(`select * from tarefas`)).rejects.toThrow(/permission denied/);
     await db.exec(`reset role`);
+  });
+});
+
+describe("segunda etapa de segurança (MFA)", () => {
+  it("quem entrou só com a senha não vê tarefas, equipe nem auditoria", async () => {
+    await criarTarefa();
+    const t = await comoSemMfa(db, USUARIOS.advogado, `select * from tarefas`);
+    expect(t.rows).toHaveLength(0);
+    const p = await comoSemMfa(db, USUARIOS.advogado, `select * from perfis`);
+    expect(p.rows).toHaveLength(0);
+    const a = await comoSemMfa(db, USUARIOS.advogado, `select * from auditoria`);
+    expect(a.rows).toHaveLength(0);
+  });
+
+  it("quem entrou só com a senha não cria tarefa", async () => {
+    await expect(
+      comoSemMfa(db, USUARIOS.advogado, `insert into tarefas (processo) values ('x')`),
+    ).rejects.toThrow(/row-level security/);
+  });
+
+  it("nem o sócio, sem MFA, altera ou exclui tarefa ou mexe na equipe", async () => {
+    const id = await criarTarefa();
+    const u = await comoSemMfa(db, USUARIOS.socio, `update tarefas set etapa = 'Em revisão' where id = $1`, [id]);
+    expect(u.affectedRows).toBe(0);
+    const d = await comoSemMfa(db, USUARIOS.socio, `delete from tarefas where id = $1`, [id]);
+    expect(d.affectedRows).toBe(0);
+    const p = await comoSemMfa(db, USUARIOS.socio, `update perfis set papel = 'socio' where id = $1`, [USUARIOS.estagiario]);
+    expect(p.affectedRows).toBe(0);
+    const t = await tarefa(id);
+    expect(t).toBeDefined(); // a tarefa continua lá
+  });
+
+  it("sem MFA, nenhuma permissão vale", async () => {
+    const r = await comoSemMfa<{ ok: boolean }>(db, USUARIOS.socio, `select permissao('excluir') as ok`);
+    expect(r.rows[0]!.ok).toBe(false);
   });
 });
 
