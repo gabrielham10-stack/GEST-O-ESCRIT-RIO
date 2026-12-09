@@ -11,6 +11,8 @@ export const USUARIOS = {
   estagiario: "00000000-0000-0000-0000-000000000003",
   estagiarioDeConfianca: "00000000-0000-0000-0000-000000000004",
   desconhecido: "00000000-0000-0000-0000-000000000009",
+  // Só usado em testes que cadastram um segundo sócio (não entra na equipe padrão).
+  outroSocio: "00000000-0000-0000-0000-000000000011",
 } as const;
 
 export type Usuario = (typeof USUARIOS)[keyof typeof USUARIOS];
