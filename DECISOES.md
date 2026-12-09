@@ -2,6 +2,15 @@
 
 Cada decisão importante do projeto, com data e motivo. A mais recente fica no topo.
 
+## 2026-12-09 — Quadro por etapa (Fase 3)
+
+1. **Uma coluna por etapa** (A elaborar → Em elaboração → Em revisão → Protocolar), só tarefas abertas.
+   Dentro da coluna, prazo mais próximo no alto e sem prazo no fim (mesma ordem da lista).
+2. **Somente leitura.** Para mudar a etapa, abre-se a tarefa ("Andamento"), que já passa pelas
+   permissões e pela auditoria. Sem arrastar cartões: evita mudança acidental e não exige biblioteca nova.
+3. **Nenhuma tarefa some**: etapa fora da lista (o banco já impede) ganharia coluna própria.
+4. Mesmas cores de urgência e marcas "conferir" / "ajustado à mão" da lista; filtro "Só os meus".
+
 ## 2026-12-09 — Prazos da semana (Fase 3)
 
 1. **Janela de 7 dias corridos, contando hoje**, mais todos os vencidos (de qualquer data) no topo.

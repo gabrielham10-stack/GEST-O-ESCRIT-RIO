@@ -100,3 +100,10 @@ legend { font-weight: 700; padding: 0 6px; }
 .itens li { margin: 4px 0; }
 .sugestao.inline { display: inline; margin-left: 6px; }
 .sem-margem { margin: 0; }
+
+/* Quadro por etapa */
+.quadro { display: grid; grid-template-columns: repeat(4, minmax(220px, 1fr)); gap: 12px; align-items: start; overflow-x: auto; }
+.coluna { background: var(--card); border: 1px solid var(--ln); border-radius: 4px; padding: 10px; }
+.coluna .subtitulo { margin: 0 0 8px; }
+.ficha { padding: 8px 10px; margin-bottom: 8px; font-size: 14px; }
+.ficha > div { margin-top: 2px; }
