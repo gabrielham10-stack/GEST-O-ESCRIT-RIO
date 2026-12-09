@@ -2,6 +2,20 @@
 
 Cada decisão importante do projeto, com data e motivo. A mais recente fica no topo.
 
+## 2026-12-09 — Projeto Supabase real e região
+
+1. **Banco fica nos EUA (us-west-2), substituindo a decisão 2 da Fundação (São Paulo).** O projeto
+   Supabase (`ggjbnatdshusbrbuyitd`) foi criado em us-west-2 e o Gabriel decidiu mantê-lo lá; a região não
+   pode ser trocada depois. Riscos aceitos e a acompanhar: (a) dados de clientes armazenados fora do Brasil
+   (avaliar cláusulas de transferência internacional da LGPD); (b) a API do DJEN pode recusar acessos de IP
+   estrangeiro — a verificar na Fase 4; se recusar, o robô terá de rodar a partir do Brasil.
+2. **Migrations aplicadas pela API de administração do Supabase**, a pedido do Gabriel, em vez do
+   `npx supabase db push` no computador dele. Foram aplicados exatamente os arquivos de
+   `supabase/migrations/`, num bloco único (tudo ou nada), e registrados no histórico do Supabase
+   (`supabase_migrations.schema_migrations`), para que um `db push` futuro não os aplique de novo.
+3. **Cadastro livre desligado no Supabase** ("Allow new users to sign up" desmarcado): contas só são
+   criadas pelo painel.
+
 ## 2026-12-09 — Fase 3: login e lista de tarefas (plano aprovado)
 
 1. **MFA obrigatório para todos, exigido pelo banco.** Só quem entrou com senha + código do aplicativo
@@ -21,7 +35,7 @@ Cada decisão importante do projeto, com data e motivo. A mais recente fica no t
 ## 2026-12-09 — Fundação do sistema
 
 1. **Tecnologia: Next.js + TypeScript + Supabase.** Ferramentas maduras, muito usadas e com documentação farta. Supabase reúne banco (Postgres), login com MFA e agendador num só serviço, reduzindo peças a manter.
-2. **Banco na região São Paulo (sa-east-1).** Dados no Brasil (LGPD) e acesso à API do DJEN a partir de IP brasileiro.
+2. **Banco na região São Paulo (sa-east-1).** *(Substituída em 2026-12-09: o projeto real ficou nos EUA — ver acima.)* Dados no Brasil (LGPD) e acesso à API do DJEN a partir de IP brasileiro.
 3. **Permissões no banco (RLS), não só na tela.** Uma pessoa com conhecimento técnico não consegue burlar o que o papel dela não permite.
 4. **Papéis: sócio, advogado, estagiário, com ajustes individuais.** Mesma lógica do Painel de Prazos usado no Claude, para a migração ser natural. Quem não tem papel não tem acesso.
 5. **Auditoria preenchida por trigger, sem UPDATE/DELETE.** O registro de atividades não depende do código das telas e ninguém consegue apagá-lo pelo sistema.
