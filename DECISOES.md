@@ -15,7 +15,11 @@ pagos quando o sistema for usado com a equipe e clientes reais); login encerrado
    moldura; o navegador só conversa com o próprio sistema e com o Supabase; HTTPS obrigatório.
    Os scripts do próprio Next.js precisam de `'unsafe-inline'`; a alternativa (nonce) não traria ganho
    relevante aqui, já que o sistema não exibe HTML vindo de usuários.
-3. **Riscos aceitos no plano gratuito, a resolver antes do uso com clientes reais:**
+3. **Site publicado na Vercel** (projeto `painel-de-prazos`, endereço https://painel-de-prazos-ruby.vercel.app),
+   ligado à branch `main`: cada mudança aprovada é publicada sozinha. Node.js fixado na versão 22 (a mesma
+   dos testes), não na mais nova. A proteção da Vercel (só quem está logado na conta da Vercel abre o
+   endereço) fica ligada enquanto o uso for pessoal; desligar quando a equipe começar a usar.
+4. **Riscos aceitos no plano gratuito, a resolver antes do uso com clientes reais:**
    - Supabase gratuito **não faz cópia de segurança automática** e pode **pausar** o projeto após dias
      sem uso (o robô chama o Supabase duas vezes por dia, o que deve manter o projeto ativo; se pausar,
      o site para de abrir e fica evidente).
