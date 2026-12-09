@@ -27,9 +27,10 @@ function grupos(tarefas: TarefaDaLista[]) {
 }
 
 describe("prazos da semana", () => {
-  it("mostra vencidos e os 7 dias de hoje em diante, inclusive dias sem prazo", () => {
+  it("mostra prazo a definir, vencidos e os 7 dias de hoje em diante, inclusive dias sem prazo", () => {
     const g = grupos([]);
     expect(g.map((x) => x.chave)).toEqual([
+      "a-definir",
       "vencidos",
       "2026-12-09",
       "2026-12-10",
@@ -72,3 +73,18 @@ describe("prazos da semana", () => {
     expect(g.find((x) => x.chave === "2027-01-02")!.linhas).toHaveLength(1);
   });
 });
+
+describe("prazos da semana — tarefas do DJEN", () => {
+  it("tarefa do DJEN sem dias no texto vai para 'a-definir', no topo; manual sem prazo continua de fora", () => {
+    const g = grupos([
+      tarefa("djen-sem-prazo", { fonte: "DJEN" }),
+      tarefa("manual-sem-prazo", {}),
+      tarefa("djen-finalizada", { fonte: "DJEN", status: "finalizada" }),
+      tarefa("hoje", { vencimento: "2026-12-09" }),
+    ]);
+    expect(g[0]!.chave).toBe("a-definir");
+    expect(g[0]!.linhas.map((l) => l.tarefa.id)).toEqual(["djen-sem-prazo"]);
+    expect(g.flatMap((x) => x.linhas.map((l) => l.tarefa.id))).toEqual(["djen-sem-prazo", "hoje"]);
+  });
+});
+

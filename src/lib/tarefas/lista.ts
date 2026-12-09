@@ -15,6 +15,10 @@ export interface TarefaDaLista {
   prazo_conferido: boolean;
   /** Preenchido quando o prazo foi ajustado à mão (sócio/advogado). */
   ajuste_manual_motivo: string | null;
+  /** "Manual" ou "DJEN" (importada pelo robô). */
+  fonte?: string;
+  /** Quando o robô viu que a publicação foi cancelada no DJEN. */
+  djen_cancelada_em?: string | null;
 }
 
 export type FiltroStatus = "abertas" | "finalizadas" | "todas";
@@ -36,6 +40,13 @@ export interface LinhaDaLista {
   prazo: DataISO | null;
   conferido: boolean;
   situacao: SituacaoPrazo;
+  /**
+   * Veio do DJEN sem dias de prazo no texto: alguém precisa ler o teor e informar os dias.
+   * Aparece no topo, em vermelho, como "Prazo a definir".
+   */
+  aDefinir: boolean;
+  /** A publicação foi cancelada no DJEN (a tarefa não é apagada; alguém confere). */
+  cancelada: boolean;
 }
 
 /** Lê os filtros da barra de endereço, aceitando só valores conhecidos. */
@@ -58,7 +69,7 @@ function normalizar(texto: string): string {
     .replace(/[.\-/\s]/g, "");
 }
 
-/** Filtra e ordena: prazo mais próximo primeiro; tarefas sem prazo no fim. */
+/** Filtra e ordena: "prazo a definir" (DJEN) no topo; depois prazo mais próximo; tarefas sem prazo no fim. */
 export function montarLista(
   tarefas: readonly TarefaDaLista[],
   filtros: Filtros,
@@ -82,11 +93,16 @@ export function montarLista(
       const prazo = tarefa.vencimento ?? tarefa.vencimento_sugerido;
       // Só é "conferido" se o prazo fatal foi adotado E marcado como conferido.
       const conferido = tarefa.vencimento !== null && tarefa.prazo_conferido;
-      const situacao = situacaoDoPrazo({ vencimento: prazo, hoje, feriados, finalizada: tarefa.status === "finalizada" });
-      return { tarefa, prazo, conferido, situacao };
+      const aDefinir = tarefa.status === "aberta" && prazo === null && tarefa.fonte === "DJEN";
+      const situacao: SituacaoPrazo = aDefinir
+        ? { nivel: "vencido", rotulo: "Prazo a definir", diasUteis: null, diasCorridos: null }
+        : situacaoDoPrazo({ vencimento: prazo, hoje, feriados, finalizada: tarefa.status === "finalizada" });
+      return { tarefa, prazo, conferido, situacao, aDefinir, cancelada: Boolean(tarefa.djen_cancelada_em) };
     });
 
   return linhas.sort((a, b) => {
+    // Prazo a definir (DJEN sem dias no texto) vem antes de tudo: o prazo pode já estar correndo.
+    if (a.aDefinir !== b.aDefinir) return a.aDefinir ? -1 : 1;
     if (a.prazo === b.prazo) return a.tarefa.processo.localeCompare(b.tarefa.processo);
     if (a.prazo === null) return 1;
     if (b.prazo === null) return -1;

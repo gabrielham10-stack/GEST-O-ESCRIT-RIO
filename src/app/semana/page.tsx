@@ -6,11 +6,11 @@ import { montarLista, type TarefaDaLista } from "@/lib/tarefas/lista";
 import { DIAS_DA_SEMANA_VISTA, agruparPorDia } from "@/lib/tarefas/semana";
 import { Topo } from "../topo";
 
-// Prazos da semana: vencidos + cada dia de hoje até hoje + 6 (somente leitura).
+// Prazos da semana: prazo a definir (DJEN) + vencidos + cada dia de hoje até hoje + 6 (somente leitura).
 // Os dados são lidos com o login da própria pessoa: o banco (RLS) decide o que aparece.
 
 const COLUNAS_TAREFA =
-  "id, tipo, processo, cliente, etapa, status, responsavel, vencimento, vencimento_sugerido, prazo_conferido, ajuste_manual_motivo";
+  "id, tipo, processo, cliente, etapa, status, responsavel, vencimento, vencimento_sugerido, prazo_conferido, ajuste_manual_motivo, fonte, djen_cancelada_em";
 const DIAS_SEMANA = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
 
 export default async function PrazosDaSemana({
@@ -78,9 +78,13 @@ export default async function PrazosDaSemana({
         </p>
 
         {grupos.map((g) => {
-          const vencidos = g.chave === "vencidos";
+          const aDefinir = g.chave === "a-definir";
+          // "vencidos" vale para os dois grupos especiais (sem data): mesma aparência vermelha.
+          const vencidos = g.chave === "vencidos" || aDefinir;
           if (vencidos && g.linhas.length === 0) return null;
-          const titulo = vencidos
+          const titulo = aDefinir
+            ? "Prazo a definir (DJEN — abra e informe os dias)"
+            : vencidos
             ? "Vencidos"
             : g.data === hoje
               ? `Hoje — ${formatarBR(g.data!)}`
@@ -99,7 +103,7 @@ export default async function PrazosDaSemana({
                 <p className="mut pequeno sem-margem">Nenhum prazo.</p>
               ) : (
                 <ul className="itens">
-                  {g.linhas.map(({ tarefa, prazo, conferido, situacao }) => (
+                  {g.linhas.map(({ tarefa, prazo, conferido, situacao, cancelada }) => (
                     <li key={tarefa.id}>
                       {vencidos && prazo && <strong className="situacao">{formatarBR(prazo)} · </strong>}
                       <Link href={`/tarefas/${tarefa.id}`}>{tarefa.processo || "(sem número)"}</Link>
@@ -111,8 +115,9 @@ export default async function PrazosDaSemana({
                       {" · "}
                       {tarefa.responsavel ? (nomeDe.get(tarefa.responsavel) ?? "—") : <span className="mut">sem responsável</span>}
                       {!vencidos && <span className="mut"> · {situacao.rotulo}</span>}
-                      {!conferido && <span className="sugestao inline"> conferir</span>}
+                      {!conferido && !aDefinir && <span className="sugestao inline"> conferir</span>}
                       {tarefa.ajuste_manual_motivo && <span className="sugestao inline"> ajustado à mão</span>}
+                      {cancelada && <span className="marca-cancelada">publicação cancelada</span>}
                     </li>
                   ))}
                 </ul>

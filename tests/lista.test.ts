@@ -112,3 +112,33 @@ describe("leitura dos filtros do endereço", () => {
     expect(f.busca).toHaveLength(100);
   });
 });
+
+describe("tarefas do robô do DJEN", () => {
+  it("sem dias no texto: 'Prazo a definir', em vermelho, antes até dos vencidos", () => {
+    const lista = montarLista(
+      [
+        tarefa({ id: "vencido", vencimento: "2026-12-01" }),
+        tarefa({ id: "manual-sem-prazo" }),
+        tarefa({ id: "djen-a-definir", fonte: "DJEN" }),
+        tarefa({ id: "djen-com-prazo", fonte: "DJEN", vencimento_sugerido: "2026-12-20" }),
+      ],
+      padrao,
+      HOJE,
+      feriados,
+    );
+    expect(lista.map((l) => l.tarefa.id)).toEqual(["djen-a-definir", "vencido", "djen-com-prazo", "manual-sem-prazo"]);
+    expect(lista[0]).toMatchObject({ aDefinir: true, situacao: { nivel: "vencido", rotulo: "Prazo a definir" } });
+    expect(lista[3]).toMatchObject({ aDefinir: false, situacao: { nivel: "sem-prazo" } });
+  });
+
+  it("finalizada do DJEN sem prazo não fica 'a definir'", () => {
+    const [l] = montarLista([tarefa({ id: "x", fonte: "DJEN", status: "finalizada" })], { ...padrao, status: "todas" }, HOJE, feriados);
+    expect(l).toMatchObject({ aDefinir: false, situacao: { nivel: "finalizada" } });
+  });
+
+  it("publicação cancelada no DJEN fica marcada", () => {
+    const [l] = montarLista([tarefa({ id: "x", fonte: "DJEN", vencimento_sugerido: "2026-12-20", djen_cancelada_em: "2026-12-09T10:00:00Z" })], padrao, HOJE, feriados);
+    expect(l!.cancelada).toBe(true);
+  });
+});
+

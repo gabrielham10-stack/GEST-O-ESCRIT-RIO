@@ -2,6 +2,56 @@
 
 Cada decisão importante do projeto, com data e motivo. A mais recente fica no topo.
 
+## 2026-12-09 — Segurança e lançamento (Fase 5)
+
+Decisões do Gabriel: Vercel gratuito e Supabase gratuito enquanto o uso for pessoal (passar para os planos
+pagos quando o sistema for usado com a equipe e clientes reais); login encerrado após 8 horas sem uso.
+
+1. **Login encerrado após 8 horas sem uso, controlado pelo próprio sistema** (`src/lib/auth/inatividade.ts`
+   e `src/proxy.ts`). O Supabase só oferece isso no plano pago. A cada página aberta, a hora fica num
+   cookie protegido; sem ele, vale a hora do login gravada no token do Supabase — apagar o cookie não dá
+   passe livre. Cookie estragado ou com hora no futuro encerra o login.
+2. **Cabeçalhos de segurança em todas as páginas** (`next.config.ts`): nenhum outro site abre o sistema em
+   moldura; o navegador só conversa com o próprio sistema e com o Supabase; HTTPS obrigatório.
+   Os scripts do próprio Next.js precisam de `'unsafe-inline'`; a alternativa (nonce) não traria ganho
+   relevante aqui, já que o sistema não exibe HTML vindo de usuários.
+3. **Riscos aceitos no plano gratuito, a resolver antes do uso com clientes reais:**
+   - Supabase gratuito **não faz cópia de segurança automática** e pode **pausar** o projeto após dias
+     sem uso (o robô chama o Supabase duas vezes por dia, o que deve manter o projeto ativo; se pausar,
+     o site para de abrir e fica evidente).
+   - Vercel gratuito proíbe uso comercial pelos termos da Vercel.
+   - Sem bloqueio de senhas vazadas (recurso pago do Supabase); compensado pela senha mínima de
+     12 caracteres e pelo MFA obrigatório.
+
+## 2026-12-09 — Robô do DJEN (Fase 4)
+
+Plano aprovado pelo Gabriel: robô no Supabase rodando em São Paulo, prazo sugerido pelo texto,
+buscas às 06:30 e 12:30 (Fortaleza).
+
+1. **O robô roda numa função do Supabase executada em São Paulo (sa-east-1).** O DJEN bloqueia acessos
+   de fora do Brasil (testado: dos EUA responde 403; de São Paulo, 200). O banco continua nos EUA; só a
+   busca sai do Brasil.
+2. **Busca dos últimos 7 dias, duas vezes por dia.** Cada publicação tem um código único no DJEN; o banco
+   não deixa a mesma entrar duas vezes. Repetir a busca é seguro e cobre um dia em que o robô falhou.
+3. **Prazo sugerido pelo texto, com regra conservadora.** O robô só aproveita frases claras como "prazo de
+   15 (quinze) dias". Se o texto traz números divergentes, número e extenso diferentes ou o processo é
+   criminal, a tarefa entra como **"Prazo a definir"**, no topo da lista e da semana, em vermelho, até
+   alguém informar os dias. O prazo calculado entra sempre como "conferir", nunca como definitivo.
+4. **Publicação cancelada não apaga a tarefa.** O robô só marca "publicação cancelada" e a tela avisa;
+   quem decide se finaliza ou exclui é uma pessoa.
+5. **Só o robô cria tarefas do DJEN e marca cancelamentos** (trava no banco). Ninguém consegue, pela tela
+   ou por fora dela, fingir que uma tarefa veio do DJEN.
+6. **Toda busca fica registrada** (tabela `robo_execucoes`): quando, quantas encontrou, quantas novas,
+   erro. Toda tela mostra uma faixa com a última busca; fica **vermelha** se a última deu erro, se o robô
+   travou ou se passou mais de 20 horas sem busca certa — sinal para conferir o DJEN à mão.
+7. **Chave própria para acionar o robô** (`ROBO_CHAVE`, guardada nos segredos do Supabase, não no
+   código). A chave `service_role` fica só dentro do Supabase, nunca no navegador.
+8. **Agendamento pelo próprio banco** (pg_cron + pg_net, migration `20261210000002`), às 09:30 e 15:30
+   UTC (06:30 e 12:30 em Fortaleza, que não tem horário de verão). O endereço e a chave do robô ficam no
+   cofre do Supabase (Vault), fora do código. A migration não faz nada num banco sem agendador (testes).
+9. **OABs cadastradas pela tela "OABs monitoradas"** por quem tem a permissão "config"; desativar em
+   vez de apagar.
+
 ## 2026-12-09 — Atividades (Fase 3)
 
 1. **Só leitura da auditoria**, do mais recente para o mais antigo, 50 por página. Sem mudança no banco:

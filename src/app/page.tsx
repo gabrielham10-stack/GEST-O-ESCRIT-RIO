@@ -14,7 +14,7 @@ interface Pessoa {
 }
 
 const COLUNAS_TAREFA =
-  "id, tipo, processo, cliente, etapa, status, responsavel, vencimento, vencimento_sugerido, prazo_conferido, ajuste_manual_motivo";
+  "id, tipo, processo, cliente, etapa, status, responsavel, vencimento, vencimento_sugerido, prazo_conferido, ajuste_manual_motivo, fonte, djen_cancelada_em";
 
 function Aviso({ titulo, texto }: { titulo: string; texto: string }) {
   return (
@@ -147,12 +147,13 @@ export default async function ListaDeTarefas({
                 </tr>
               </thead>
               <tbody>
-                {linhas.map(({ tarefa, prazo, conferido, situacao }) => (
+                {linhas.map(({ tarefa, prazo, conferido, situacao, cancelada }) => (
                   <tr key={tarefa.id} className={`nivel-${situacao.nivel}`}>
                     <td className="nowrap">
                       {prazo ? formatarBR(prazo) : "—"}
                       {tarefa.ajuste_manual_motivo && <div className="sugestao">ajustado à mão</div>}
                       {prazo && !conferido && <div className="sugestao">conferir</div>}
+                      {cancelada && <div className="marca-cancelada">publicação cancelada</div>}
                     </td>
                     <td className="nowrap situacao">{situacao.rotulo}</td>
                     <td className="nowrap">
@@ -172,7 +173,8 @@ export default async function ListaDeTarefas({
         <p className="mut pequeno">
           {linhas.length} {linhas.length === 1 ? "tarefa" : "tarefas"}. Dias úteis restantes não contam fins de
           semana, feriados nem o recesso (20/12 a 20/01). Prazo marcado “conferir” ainda não foi conferido por quem tem
-          permissão. Clique no número do processo para abrir a tarefa.
+          permissão. “Prazo a definir”: intimação do DJEN cujo texto não diz os dias — abra, leia o teor e informe.
+          Clique no número do processo para abrir a tarefa.
         </p>
       </main>
     </>

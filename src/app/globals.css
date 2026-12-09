@@ -115,3 +115,10 @@ legend { font-weight: 700; padding: 0 6px; }
 .mudancas { margin: 0; padding-left: 16px; }
 .mudancas li { margin: 2px 0; overflow-wrap: anywhere; }
 .sem-quebra { white-space: nowrap; }
+
+/* Robô do DJEN */
+.aviso-robo { padding: 6px 20px; font-size: 13px; border-bottom: 1px solid var(--ln); background: var(--card); color: var(--mut); }
+.aviso-robo a { margin-left: 8px; }
+.aviso-robo.alerta { background: light-dark(#fbe3e3, #3a1c1f); color: light-dark(#a61b1b, #ff8a8a); font-weight: 600; font-size: 14px; padding: 10px 20px; }
+.aviso-robo .detalhe { font-weight: 400; }
+.marca-cancelada { color: light-dark(#a61b1b, #ff8a8a); font-weight: 700; margin-left: 6px; }

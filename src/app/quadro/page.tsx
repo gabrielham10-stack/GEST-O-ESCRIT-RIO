@@ -11,7 +11,7 @@ import { Topo } from "../topo";
 // Os dados são lidos com o login da própria pessoa: o banco (RLS) decide o que aparece.
 
 const COLUNAS_TAREFA =
-  "id, tipo, processo, cliente, etapa, status, responsavel, vencimento, vencimento_sugerido, prazo_conferido, ajuste_manual_motivo";
+  "id, tipo, processo, cliente, etapa, status, responsavel, vencimento, vencimento_sugerido, prazo_conferido, ajuste_manual_motivo, fonte, djen_cancelada_em";
 
 export default async function Quadro({
   searchParams,
@@ -82,7 +82,7 @@ export default async function Quadro({
                 {c.etapa} <span className="mut pequeno">· {c.linhas.length}</span>
               </h2>
               {c.linhas.length === 0 && <p className="mut pequeno sem-margem">Nenhuma tarefa.</p>}
-              {c.linhas.map(({ tarefa, prazo, conferido, situacao }) => (
+              {c.linhas.map(({ tarefa, prazo, conferido, situacao, aDefinir, cancelada }) => (
                 <article key={tarefa.id} className={`cartao ficha nivel-${situacao.nivel}`}>
                   <Link href={`/tarefas/${tarefa.id}`}>{tarefa.processo || "(sem número)"}</Link>
                   <div>
@@ -95,10 +95,11 @@ export default async function Quadro({
                         Prazo {formatarBR(prazo)} · <span className="situacao">{situacao.rotulo}</span>
                       </>
                     ) : (
-                      <span className="mut">Sem prazo</span>
+                      aDefinir ? <span className="situacao">Prazo a definir</span> : <span className="mut">Sem prazo</span>
                     )}
                     {prazo && !conferido && <span className="sugestao inline"> conferir</span>}
                     {tarefa.ajuste_manual_motivo && <span className="sugestao inline"> ajustado à mão</span>}
+                    {cancelada && <span className="marca-cancelada">publicação cancelada</span>}
                   </div>
                   <div className="mut">
                     {tarefa.responsavel ? (nomeDe.get(tarefa.responsavel) ?? "—") : "sem responsável"}
