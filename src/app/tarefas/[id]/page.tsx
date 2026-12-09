@@ -143,6 +143,9 @@ export default async function PaginaDaTarefa({
       <h1 className="titulo">
         {t.tipo} — {t.processo || "sem número de processo"}
       </h1>
+      <p className="pequeno">
+        <Link href={`/atividades?tarefa=${t.id}`}>Ver o histórico desta tarefa</Link>
+      </p>
       {mensagem && (
         <p className={`cartao ${mensagem.tipo}`} role={mensagem.tipo === "erro" ? "alert" : "status"}>
           {mensagem.texto}

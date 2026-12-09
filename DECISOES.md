@@ -2,6 +2,17 @@
 
 Cada decisão importante do projeto, com data e motivo. A mais recente fica no topo.
 
+## 2026-12-09 — Atividades (Fase 3)
+
+1. **Só leitura da auditoria**, do mais recente para o mais antigo, 50 por página. Sem mudança no banco:
+   a auditoria já era visível a toda a equipe (com MFA) e continua sem UPDATE/DELETE para ninguém.
+2. **Frases simples** ("Conferiu o prazo", "Ajustou o prazo à mão", "Desativou"...) e só os campos que
+   mudaram, com "antes → depois". Campos internos (atualizado_em, criado_em, id) não aparecem.
+   Ao criar ou excluir uma tarefa, mostra o essencial (processo, cliente, prazo...); o resto segue gravado.
+3. Textos longos (teor, notas) aparecem cortados em 200 caracteres. Horários em Fortaleza.
+4. Filtros por tipo (tarefas, equipe, configurações) e por quem fez; na tela da tarefa, link
+   "Ver o histórico desta tarefa".
+
 ## 2026-12-09 — Equipe (Fase 3)
 
 Plano aprovado pelo Gabriel, com as 4 proteções (migration `20261209000005_protecoes_da_equipe.sql`).
