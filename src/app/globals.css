@@ -19,6 +19,32 @@ body {
 .cartao { background: var(--card); border: 1px solid var(--ln); border-radius: 4px; padding: 16px 20px; margin-bottom: 12px; }
 .mut { color: var(--mut); }
 
+/* Lista de tarefas */
+.largo { max-width: 1200px; }
+.cabecalho-lista { display: flex; align-items: baseline; justify-content: space-between; }
+.filtros { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.filtros label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+.filtros select, .filtros input {
+  padding: 7px 8px; font: inherit; font-weight: 400; color: var(--ink); background: var(--card);
+  border: 1px solid var(--ln); border-radius: 4px;
+}
+.filtros .busca { flex: 1; min-width: 200px; }
+.sem-padding { padding: 0; overflow-x: auto; }
+.vazio { padding: 16px 20px; margin: 0; }
+.tabela { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tabela th { text-align: left; padding: 9px 10px; border-bottom: 2px solid var(--ln); color: var(--mut); font-size: 12px; text-transform: uppercase; }
+.tabela td { padding: 9px 10px; border-bottom: 1px solid var(--ln); vertical-align: top; }
+.nowrap { white-space: nowrap; }
+.sugestao { font-size: 12px; color: light-dark(#8a5a00, #f0c060); font-weight: 600; }
+.nao-conferido { color: light-dark(#8a5a00, #f0c060); }
+.nivel-vencido { background: light-dark(#fbe3e3, #3a1c1f); }
+.nivel-vencido .situacao { color: light-dark(#a61b1b, #ff8a8a); font-weight: 700; }
+.nivel-hoje { background: light-dark(#fdebd3, #3a2a17); }
+.nivel-hoje .situacao { color: light-dark(#a14b00, #ffb366); font-weight: 700; }
+.nivel-proximo { background: light-dark(#fff7d6, #33301a); }
+.nivel-proximo .situacao { color: light-dark(#7a5d00, #f0d060); font-weight: 600; }
+.nivel-finalizada { color: var(--mut); }
+
 /* Login */
 .estreito { max-width: 420px; }
 .titulo { margin: 0 0 12px; font-size: 20px; }

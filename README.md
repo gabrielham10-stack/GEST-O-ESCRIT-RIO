@@ -10,8 +10,8 @@ As regras de trabalho do projeto estão em [CLAUDE.md](CLAUDE.md) e as decisões
 | Fase | O que é | Situação |
 | --- | --- | --- |
 | 0 | Regras do escritório (papéis, fluxo, prazos) | Feita, com base no Painel de Prazos do Claude |
-| 2 | Esqueleto: projeto, cálculo de prazos e banco com permissões e auditoria | **Pronta nesta entrega** |
-| 3 | Telas: login, lista, quadro, prazos da semana, equipe, atividades | Próxima |
+| 2 | Esqueleto: projeto, cálculo de prazos e banco com permissões e auditoria | Pronta |
+| 3 | Telas: login, lista, quadro, prazos da semana, equipe, atividades | **Em andamento**: login com MFA e lista de tarefas prontos |
 | 4 | Robô do DJEN (busca diária automática) | Depois |
 | 5 | Segurança, testes finais e lançamento | Depois |
 
@@ -25,8 +25,13 @@ As regras de trabalho do projeto estão em [CLAUDE.md](CLAUDE.md) e as decisões
   - As permissões valem no banco: estagiário não finaliza, não altera prazo, não designa e não exclui,
     nem usando ferramentas técnicas.
   - Toda alteração é registrada automaticamente na auditoria, com o antes e o depois; ninguém apaga.
-- **Testes automáticos** (`tests/`): 44 testes, incluindo cada regra de permissão e cada caso de prazo
-  contado à mão.
+- **Login com MFA**: e-mail e senha + código do aplicativo autenticador, obrigatório para todos.
+  O banco também exige o MFA: só a senha não dá acesso a nada.
+- **Lista de tarefas** (tela inicial, somente leitura): prazo mais próximo primeiro, destaque para vencidos,
+  vencendo hoje e em até 3 dias úteis, prazo não conferido marcado como sugestão, filtros por situação,
+  responsável e busca por processo ou cliente.
+- **Testes automáticos** (`tests/`): 80 testes, incluindo cada regra de permissão, o MFA no banco, cada caso
+  de prazo contado à mão e a situação dos prazos na lista.
 
 ## Como rodar no seu computador (opcional)
 

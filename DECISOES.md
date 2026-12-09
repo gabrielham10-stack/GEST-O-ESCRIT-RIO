@@ -2,6 +2,18 @@
 
 Cada decisão importante do projeto, com data e motivo. A mais recente fica no topo.
 
+## 2026-12-09 — Lista de tarefas (Fase 3, parte C)
+
+1. **"Dias úteis restantes" nunca exageram o tempo disponível.** Não contam fins de semana, feriados
+   (da tabela `feriados`) nem dias do recesso de 20/12 a 20/01. Na dúvida, a tela parece mais urgente.
+   Destaque: vencido (vermelho), vence hoje (laranja), até 3 dias úteis (amarelo).
+2. **Prazo sem conferência aparece como "sugestão — conferir".** Se ainda não há prazo fatal adotado, a
+   lista mostra (e ordena por) o vencimento sugerido pelo cálculo, sempre marcado como não conferido.
+3. **"Hoje" é calculado no fuso de Fortaleza**, para a virada do dia não depender do servidor.
+4. **Lista somente leitura nesta etapa.** Criar, editar e finalizar tarefas vêm em pedido separado.
+   Os dados são lidos com o login da própria pessoa; o banco (RLS) decide o que aparece. Se a leitura
+   falhar, a tela avisa para não confiar nela, em vez de mostrar lista incompleta.
+
 ## 2026-12-09 — Projeto Supabase real e região
 
 1. **Banco fica nos EUA (us-west-2), substituindo a decisão 2 da Fundação (São Paulo).** O projeto
