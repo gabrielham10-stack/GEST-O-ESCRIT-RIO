@@ -2,6 +2,24 @@
 
 Cada decisão importante do projeto, com data e motivo. A mais recente fica no topo.
 
+## 2026-12-09 — Prazo calculado pelo banco (Fase 3, parte D0)
+
+1. **Ninguém digita a data do prazo: o banco calcula.** Decisão do Gabriel. A pessoa informa
+   disponibilização no DJEN, quantidade de dias, contagem e se o recesso suspende; o banco calcula
+   (migration `20261209000003_prazo_calculado_no_banco.sql`). Vale também para o robô do DJEN.
+   Refina a decisão 6 da Fundação: o prazo fatal deixa de ser digitado e passa a ser o calculado.
+2. **Ajuste manual só em caso excepcional, por sócio/advogado, com motivo obrigatório** (ex.: prazo em
+   dobro, portaria). O motivo e quem ajustou ficam na auditoria; a sugestão do cálculo continua guardada.
+   Tirar o motivo volta ao prazo calculado. Estagiário não ajusta, nem com permissão extra de finalizar.
+3. **Mudou o prazo fatal, volta a "conferir".** Recalcular (ex.: corrigir os dias) ou ajustar à mão
+   desfaz a conferência anterior.
+4. **O cálculo do banco é provado igual ao do código** (`src/lib/prazos/calcular.ts`) em 4.368
+   combinações (out/2026 a mar/2027, com feriados e recesso). Um teste antigo do robô digitava
+   28/01/2027 para 15 dias úteis a partir de 03/12/2026; o correto, contado à mão, é 27/01/2027 —
+   o teste passou a não digitar a data, mantendo o que ele confere.
+5. **Feriado cadastrado depois não altera tarefas já criadas sozinho**; o prazo só é recalculado quando
+   alguém corrige os dados do prazo. (Recalcular em massa fica para uma etapa futura, se for desejado.)
+
 ## 2026-12-09 — Lista de tarefas (Fase 3, parte C)
 
 1. **"Dias úteis restantes" nunca exageram o tempo disponível.** Não contam fins de semana, feriados

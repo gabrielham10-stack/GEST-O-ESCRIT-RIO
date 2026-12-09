@@ -268,8 +268,9 @@ describe("auditoria", () => {
 
 describe("robô do DJEN (servidor)", () => {
   it("importa publicação e não duplica a mesma publicação", async () => {
-    const sql = `insert into tarefas (processo, fonte, djen_id, disponibilizacao, prazo_dias, vencimento_sugerido, vencimento)
-                 values ('3110912-60.2026.8.06.0001', 'DJEN', '806022858', '2026-12-03', 15, '2027-01-28', '2027-01-28')`;
+    // O prazo não é informado: o banco calcula (ver tests/prazo-no-banco.test.ts).
+    const sql = `insert into tarefas (processo, fonte, djen_id, disponibilizacao, prazo_dias)
+                 values ('3110912-60.2026.8.06.0001', 'DJEN', '806022858', '2026-12-03', 15)`;
     await comoServidor(db, sql);
     await expect(comoServidor(db, sql)).rejects.toThrow(/duplicate key|unique/);
     const a = await db.query<{ usuario: string | null }>(`select usuario from auditoria where tabela = 'tarefas'`);
