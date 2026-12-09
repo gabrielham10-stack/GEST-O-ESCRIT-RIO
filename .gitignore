@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Segredos: nunca vão para o GitHub
+.env
+.env.local
+.env.*.local
+
+.DS_Store
+supabase/.temp/
