@@ -2,6 +2,16 @@
 
 Cada decisão importante do projeto, com data e motivo. A mais recente fica no topo.
 
+## 2026-12-09 — Teste no Supabase real e correção de "conferido por"
+
+1. **Testes no banco real são feitos dentro de um bloco desfeito no final (rollback).** Pessoas e
+   tarefas fictícias existem só durante o teste; nada fica gravado — nem na auditoria, que não pode
+   ser apagada. Contagens conferidas antes e depois.
+2. **Falha encontrada e corrigida:** tarefa criada já como "prazo conferido" ficava sem o registro de
+   quem conferiu, e dava para trocar esse nome sem conferir de novo. Agora o banco preenche "conferido
+   por" sozinho, com quem está logado, e ninguém edita esse campo (migration
+   `20261209000004_registrar_quem_conferiu.sql`, aprovada pelo Gabriel, aplicada no Supabase real).
+
 ## 2026-12-09 — Tela "Nova tarefa" (Fase 3, parte D1)
 
 1. **A tela não tem campo de data do prazo.** Mostra a prévia do prazo fatal perguntando ao próprio banco

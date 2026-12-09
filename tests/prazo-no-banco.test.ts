@@ -154,6 +154,49 @@ describe("prazo calculado automaticamente", () => {
   });
 });
 
+describe("quem conferiu o prazo é registrado pelo banco", () => {
+  beforeEach(async () => {
+    db = await criarBanco();
+  });
+
+  it("tarefa criada já conferida registra quem conferiu (falha achada no teste real)", async () => {
+    const r = await como<{ id: string }>(
+      db,
+      USUARIOS.advogado,
+      `insert into tarefas (disponibilizacao, prazo_dias, prazo_conferido) values ('2026-11-04', 15, true) returning id`,
+    );
+    expect((await prazoDa(r.rows[0]!.id)).prazo_conferido_por).toBe(USUARIOS.advogado);
+  });
+
+  it("ao criar, o nome enviado pela tela é ignorado: vale quem está logado", async () => {
+    const r = await como<{ id: string }>(
+      db,
+      USUARIOS.advogado,
+      `insert into tarefas (disponibilizacao, prazo_dias, prazo_conferido, prazo_conferido_por) values ('2026-11-04', 15, true, $1) returning id`,
+      [USUARIOS.socio],
+    );
+    expect((await prazoDa(r.rows[0]!.id)).prazo_conferido_por).toBe(USUARIOS.advogado);
+  });
+
+  it("ninguém troca o nome de quem conferiu sem conferir de novo", async () => {
+    const id = await criar();
+    await como(db, USUARIOS.advogado, `update tarefas set prazo_conferido = true where id = $1`, [id]);
+    await como(db, USUARIOS.socio, `update tarefas set prazo_conferido_por = $2 where id = $1`, [id, USUARIOS.socio]);
+    await como(db, USUARIOS.estagiario, `update tarefas set prazo_conferido_por = $2 where id = $1`, [id, USUARIOS.estagiario]);
+    expect((await prazoDa(id)).prazo_conferido_por).toBe(USUARIOS.advogado);
+  });
+
+  it("tarefa não conferida não tem 'conferido por'", async () => {
+    const r = await como<{ id: string }>(
+      db,
+      USUARIOS.socio,
+      `insert into tarefas (disponibilizacao, prazo_dias, prazo_conferido_por) values ('2026-11-04', 15, $1) returning id`,
+      [USUARIOS.socio],
+    );
+    expect((await prazoDa(r.rows[0]!.id)).prazo_conferido_por).toBeNull();
+  });
+});
+
 describe("ajuste manual do prazo (caso excepcional)", () => {
   beforeEach(async () => {
     db = await criarBanco();
