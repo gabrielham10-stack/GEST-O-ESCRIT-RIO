@@ -65,6 +65,14 @@ export function avisoDoRobo(execucoes: readonly ExecucaoDoRobo[], agora: Date, e
     };
   }
 
+  if (ultima.situacao === "rodando") {
+    return {
+      nivel: "ok",
+      texto: `Buscando no DJEN agora (começou ${quando(ultima.inicio)}). Atualize a página em instantes para ver o resultado.`,
+      detalhe: null,
+    };
+  }
+
   const ultimaOk = execucoes.find((e) => e.situacao === "ok");
   if (!ultimaOk) {
     return { nivel: "alerta", texto: "A busca automática no DJEN ainda não terminou nenhuma vez.", detalhe: null };

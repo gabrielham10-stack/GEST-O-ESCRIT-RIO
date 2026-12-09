@@ -2,6 +2,25 @@
 
 Cada decisão importante do projeto, com data e motivo. A mais recente fica no topo.
 
+## 2026-12-09 — Apagar OAB monitorada
+
+Pedido do Gabriel. Além de desativar, quem tem a permissão "config" pode **apagar** uma OAB (por exemplo,
+cadastrada por engano), com confirmação ("Sim, apagar"). Sem mudança no banco: a permissão de apagar já
+existia para "config", nenhuma tarefa depende da OAB (as tarefas já criadas continuam) e a exclusão fica
+na auditoria com o número e a UF apagados. Testes provam que quem não tem "config" não apaga.
+
+## 2026-12-09 — Botão "Buscar no DJEN agora"
+
+Pedido e decisões do Gabriel: quem tem a permissão "importar" pode pedir uma busca fora dos horários;
+intervalo mínimo de 5 minutos; botão na faixa do topo e na tela OABs monitoradas.
+
+1. **O banco aciona o robô** (função `buscar_djen_agora`, migration `20261210000003`), com a chave guardada no
+   cofre do Supabase. A chave nunca passa pelo navegador nem pela Vercel.
+2. **Sem excesso de buscas:** recusa se houver busca em andamento ou se a última (pedida ou agendada)
+   começou há menos de 5 minutos, e diz quanto falta esperar. Uma trava impede dois cliques simultâneos.
+3. **Cada pedido fica registrado** (tabela `robo_pedidos`) e aparece em Atividades, com quem pediu.
+4. Enquanto a busca roda, a faixa do topo mostra "Buscando no DJEN agora".
+
 ## 2026-12-09 — Segurança e lançamento (Fase 5)
 
 Decisões do Gabriel: Vercel gratuito e Supabase gratuito enquanto o uso for pessoal (passar para os planos
@@ -15,7 +34,11 @@ pagos quando o sistema for usado com a equipe e clientes reais); login encerrado
    moldura; o navegador só conversa com o próprio sistema e com o Supabase; HTTPS obrigatório.
    Os scripts do próprio Next.js precisam de `'unsafe-inline'`; a alternativa (nonce) não traria ganho
    relevante aqui, já que o sistema não exibe HTML vindo de usuários.
-3. **Riscos aceitos no plano gratuito, a resolver antes do uso com clientes reais:**
+3. **Site publicado na Vercel** (projeto `painel-de-prazos`, endereço https://painel-de-prazos-ruby.vercel.app),
+   ligado à branch `main`: cada mudança aprovada é publicada sozinha. Node.js fixado na versão 22 (a mesma
+   dos testes), não na mais nova. A proteção da Vercel (só quem está logado na conta da Vercel abre o
+   endereço) fica ligada enquanto o uso for pessoal; desligar quando a equipe começar a usar.
+4. **Riscos aceitos no plano gratuito, a resolver antes do uso com clientes reais:**
    - Supabase gratuito **não faz cópia de segurança automática** e pode **pausar** o projeto após dias
      sem uso (o robô chama o Supabase duas vezes por dia, o que deve manter o projeto ativo; se pausar,
      o site para de abrir e fica evidente).

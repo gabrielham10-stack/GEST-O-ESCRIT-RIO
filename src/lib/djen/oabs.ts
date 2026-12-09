@@ -33,6 +33,7 @@ export const MENSAGENS_OAB = {
   adicionada: { tipo: "sucesso", texto: "OAB cadastrada. O robô passa a buscá-la na próxima execução (06:30 ou 12:30)." },
   desativada: { tipo: "sucesso", texto: "OAB desativada: o robô deixa de buscá-la." },
   reativada: { tipo: "sucesso", texto: "OAB reativada: o robô volta a buscá-la." },
+  apagada: { tipo: "sucesso", texto: "OAB apagada: o robô deixa de buscá-la. O registro fica no histórico de Atividades." },
   "numero-invalido": { tipo: "erro", texto: "Informe o número da OAB só com dígitos (ex.: 12345)." },
   "uf-invalida": { tipo: "erro", texto: "Escolha a UF da OAB." },
   "nome-longo": { tipo: "erro", texto: `O nome pode ter até ${LIMITE_NOME_ADVOGADO} caracteres.` },

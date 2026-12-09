@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  TABELAS_DO_TIPO,
   type RegistroDeAuditoria,
   descreverAtividade,
   enderecoDeAtividades,
@@ -115,6 +116,14 @@ describe("frases das atividades", () => {
     const f = descreverAtividade(registro("INSERT", null, { id: "x", data: "2026-12-25", nome: "Natal", abrangencia: "nacional" }, "feriados"), nomeDe);
     expect(f).toMatchObject({ titulo: "Cadastrou feriado", alvo: "25/12/2026 · Natal" });
     expect(descreverAtividade(registro("UPDATE", null, null, "outra"), nomeDe).titulo).toBe("Alterou registro");
+  });
+
+  it("pedido de busca no DJEN pelo botão aparece em Configurações", () => {
+    expect(descreverAtividade(registro("INSERT", null, { id: 1, pedido_por: BIA }, "robo_pedidos"), nomeDe)).toMatchObject({
+      titulo: "Pediu busca no DJEN agora",
+      tarefaId: null,
+    });
+    expect(TABELAS_DO_TIPO.config).toContain("robo_pedidos");
   });
 });
 

@@ -13,7 +13,7 @@ As regras de trabalho do projeto estão em [CLAUDE.md](CLAUDE.md) e as decisões
 | 2 | Esqueleto: projeto, cálculo de prazos e banco com permissões e auditoria | Pronta |
 | 3 | Telas: login, lista, quadro, prazos da semana, equipe, atividades | Pronta |
 | 4 | Robô do DJEN (busca diária automática) | **Em andamento**: pronto e agendado no Supabase; falta cadastrar as OABs e conferir a primeira busca real |
-| 5 | Segurança, testes finais e lançamento | Depois |
+| 5 | Segurança, testes finais e lançamento | **Em andamento**: site no ar (https://painel-de-prazos-ruby.vercel.app); falta o teste final e o cadastro das OABs |
 
 ### O que já existe
 

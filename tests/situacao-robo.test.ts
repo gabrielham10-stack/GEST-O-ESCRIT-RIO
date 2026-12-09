@@ -18,6 +18,15 @@ describe("aviso da busca automática no DJEN", () => {
     expect(avisoDoRobo([exec("2026-12-09T09:31:00Z", "ok")], AGORA).texto).toMatch(/nenhuma intimação nova/);
   });
 
+  it("busca pedida pelo botão, em andamento: avisa que está buscando", () => {
+    const a = avisoDoRobo([exec("2026-12-09T14:58:00Z", "rodando"), exec("2026-12-09T09:31:00Z", "ok")], AGORA);
+    expect(a).toEqual({
+      nivel: "ok",
+      texto: "Buscando no DJEN agora (começou 09/12 às 11:58). Atualize a página em instantes para ver o resultado.",
+      detalhe: null,
+    });
+  });
+
   it("nunca rodou: alerta", () => {
     expect(avisoDoRobo([], AGORA)).toMatchObject({ nivel: "alerta", texto: expect.stringMatching(/ainda não rodou/) });
   });

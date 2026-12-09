@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { type CodigoOab, codigoDoErroDaOab, validarOab } from "@/lib/djen/oabs";
+import { consultaDoResultado, resultadoDaBusca } from "@/lib/djen/buscar-agora";
 import { supabaseNoServidor } from "@/lib/supabase/servidor";
 import { ehIdValido } from "@/lib/tarefas/edicao";
 
@@ -40,4 +41,22 @@ export async function desativarOab(form: FormData) {
 
 export async function reativarOab(form: FormData) {
   await mudarAtivo(form, true);
+}
+
+/** Apaga a OAB (só com a confirmação). O banco só deixa quem tem "config" e guarda a exclusão na auditoria. */
+export async function apagarOab(form: FormData) {
+  const id = texto(form, "id");
+  if (!ehIdValido(id) || texto(form, "confirmar") !== "sim") redirect("/oabs");
+  const supabase = await supabaseNoServidor();
+  const { data, error } = await supabase.from("oabs_monitoradas").delete().eq("id", id).select("id");
+  if (error) voltar(codigoDoErroDaOab(error));
+  if (!data || data.length === 0) voltar("sem-permissao");
+  voltar("apagada");
+}
+
+/** Botão "Buscar no DJEN agora". O banco confere a permissão ("importar") e o intervalo de 5 minutos. */
+export async function buscarNoDjenAgora() {
+  const supabase = await supabaseNoServidor();
+  const { error } = await supabase.rpc("buscar_djen_agora");
+  redirect(`/oabs?${consultaDoResultado(resultadoDaBusca(error))}`);
 }

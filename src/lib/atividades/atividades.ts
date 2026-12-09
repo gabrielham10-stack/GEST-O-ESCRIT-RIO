@@ -229,6 +229,8 @@ export function descreverAtividade(r: RegistroDeAuditoria, nomeDe: NomeDe): Ativ
         tarefaId: null,
         mudancas: lista,
       };
+    case "robo_pedidos":
+      return { titulo: "Pediu busca no DJEN agora", alvo: "", tarefaId: null, mudancas: [] };
     case "tarefa_etiquetas": {
       const tarefa = texto(linha.tarefa_id);
       return {
@@ -258,7 +260,7 @@ export const TABELAS_DO_TIPO: Record<TipoDeAtividade, string[] | null> = {
   todas: null,
   tarefas: ["tarefas", "tarefa_etiquetas"],
   equipe: ["perfis"],
-  config: ["feriados", "etiquetas", "oabs_monitoradas"],
+  config: ["feriados", "etiquetas", "oabs_monitoradas", "robo_pedidos"],
 };
 
 export const POR_PAGINA = 50;
