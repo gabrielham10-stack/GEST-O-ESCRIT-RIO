@@ -2,6 +2,32 @@
 
 Cada decisão importante do projeto, com data e motivo. A mais recente fica no topo.
 
+## 2026-12-09 — Robô do DJEN (Fase 4)
+
+Plano aprovado pelo Gabriel: robô no Supabase rodando em São Paulo, prazo sugerido pelo texto,
+buscas às 06:30 e 12:30 (Fortaleza).
+
+1. **O robô roda numa função do Supabase executada em São Paulo (sa-east-1).** O DJEN bloqueia acessos
+   de fora do Brasil (testado: dos EUA responde 403; de São Paulo, 200). O banco continua nos EUA; só a
+   busca sai do Brasil.
+2. **Busca dos últimos 7 dias, duas vezes por dia.** Cada publicação tem um código único no DJEN; o banco
+   não deixa a mesma entrar duas vezes. Repetir a busca é seguro e cobre um dia em que o robô falhou.
+3. **Prazo sugerido pelo texto, com regra conservadora.** O robô só aproveita frases claras como "prazo de
+   15 (quinze) dias". Se o texto traz números divergentes, número e extenso diferentes ou o processo é
+   criminal, a tarefa entra como **"Prazo a definir"**, no topo da lista e da semana, em vermelho, até
+   alguém informar os dias. O prazo calculado entra sempre como "conferir", nunca como definitivo.
+4. **Publicação cancelada não apaga a tarefa.** O robô só marca "publicação cancelada" e a tela avisa;
+   quem decide se finaliza ou exclui é uma pessoa.
+5. **Só o robô cria tarefas do DJEN e marca cancelamentos** (trava no banco). Ninguém consegue, pela tela
+   ou por fora dela, fingir que uma tarefa veio do DJEN.
+6. **Toda busca fica registrada** (tabela `robo_execucoes`): quando, quantas encontrou, quantas novas,
+   erro. Toda tela mostra uma faixa com a última busca; fica **vermelha** se a última deu erro, se o robô
+   travou ou se passou mais de 20 horas sem busca certa — sinal para conferir o DJEN à mão.
+7. **Chave própria para acionar o robô** (`ROBO_CHAVE`, guardada nos segredos do Supabase, não no
+   código). A chave `service_role` fica só dentro do Supabase, nunca no navegador.
+8. **OABs cadastradas pela tela "OABs monitoradas"** por quem tem a permissão "config"; desativar em
+   vez de apagar.
+
 ## 2026-12-09 — Atividades (Fase 3)
 
 1. **Só leitura da auditoria**, do mais recente para o mais antigo, 50 por página. Sem mudança no banco:

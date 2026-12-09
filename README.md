@@ -11,8 +11,8 @@ As regras de trabalho do projeto estão em [CLAUDE.md](CLAUDE.md) e as decisões
 | --- | --- | --- |
 | 0 | Regras do escritório (papéis, fluxo, prazos) | Feita, com base no Painel de Prazos do Claude |
 | 2 | Esqueleto: projeto, cálculo de prazos e banco com permissões e auditoria | Pronta |
-| 3 | Telas: login, lista, quadro, prazos da semana, equipe, atividades | **Em andamento**: login com MFA, lista, quadro, criar e editar tarefas, prazos da semana, equipe e atividades prontos |
-| 4 | Robô do DJEN (busca diária automática) | Depois |
+| 3 | Telas: login, lista, quadro, prazos da semana, equipe, atividades | Pronta |
+| 4 | Robô do DJEN (busca diária automática) | **Em andamento**: banco, robô e telas prontos; falta publicar no Supabase e agendar |
 | 5 | Segurança, testes finais e lançamento | Depois |
 
 ### O que já existe
@@ -39,7 +39,11 @@ As regras de trabalho do projeto estão em [CLAUDE.md](CLAUDE.md) e as decisões
 - **Quadro**: tarefas abertas em colunas por etapa, com filtro "Só os meus".
 - **Equipe**: adicionar pessoa (login criado antes no painel do Supabase), papel, ajustes de permissão, desativar/reativar.
 - **Atividades**: histórico da auditoria (quem fez o quê e quando), com filtros e histórico por tarefa.
-- **Testes automáticos** (`tests/`): 181 testes, incluindo cada regra de permissão, o MFA no banco, cada caso
+- **Robô do DJEN** (`supabase/functions/robo-djen/`): busca as intimações das OABs monitoradas, cria as
+  tarefas com o prazo sugerido pelo texto ("Prazo a definir" quando o texto não é claro) e marca
+  publicações canceladas. Tela **OABs monitoradas** e faixa no topo de todas as telas com a última busca
+  (vermelha quando algo deu errado).
+- **Testes automáticos** (`tests/`): 250 testes, incluindo cada regra de permissão, o MFA no banco, cada caso
   de prazo contado à mão, o cálculo do banco igual ao do código em 4.368 combinações e o que cada papel
   vê na tela.
 
