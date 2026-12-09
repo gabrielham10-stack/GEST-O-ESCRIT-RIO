@@ -13,6 +13,8 @@ export interface TarefaDaLista {
   vencimento: DataISO | null;
   vencimento_sugerido: DataISO | null;
   prazo_conferido: boolean;
+  /** Preenchido quando o prazo foi ajustado à mão (sócio/advogado). */
+  ajuste_manual_motivo: string | null;
 }
 
 export type FiltroStatus = "abertas" | "finalizadas" | "todas";

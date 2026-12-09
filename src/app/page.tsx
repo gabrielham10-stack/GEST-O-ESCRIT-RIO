@@ -14,7 +14,7 @@ interface Pessoa {
 }
 
 const COLUNAS_TAREFA =
-  "id, tipo, processo, cliente, etapa, status, responsavel, vencimento, vencimento_sugerido, prazo_conferido";
+  "id, tipo, processo, cliente, etapa, status, responsavel, vencimento, vencimento_sugerido, prazo_conferido, ajuste_manual_motivo";
 
 function Topo() {
   return (
@@ -97,6 +97,11 @@ export default async function ListaDeTarefas({
             </Link>
           </span>
         </div>
+        {parametros.excluida === "1" && (
+          <p className="cartao sucesso" role="status">
+            Tarefa excluída. A exclusão ficou registrada na auditoria.
+          </p>
+        )}
         {parametros.criada === "1" && (
           <p className="cartao sucesso" role="status">
             Tarefa criada. O prazo fatal foi calculado pelo sistema.
@@ -155,10 +160,13 @@ export default async function ListaDeTarefas({
                   <tr key={tarefa.id} className={`nivel-${situacao.nivel}`}>
                     <td className="nowrap">
                       {prazo ? formatarBR(prazo) : "—"}
-                      {prazo && !conferido && <div className="sugestao">sugestão — conferir</div>}
+                      {tarefa.ajuste_manual_motivo && <div className="sugestao">ajustado à mão</div>}
+                      {prazo && !conferido && <div className="sugestao">conferir</div>}
                     </td>
                     <td className="nowrap situacao">{situacao.rotulo}</td>
-                    <td className="nowrap">{tarefa.processo || "—"}</td>
+                    <td className="nowrap">
+                      <Link href={`/tarefas/${tarefa.id}`}>{tarefa.processo || "(sem número)"}</Link>
+                    </td>
                     <td>{tarefa.cliente || "—"}</td>
                     <td>{tarefa.tipo}</td>
                     <td>{tarefa.status === "finalizada" ? "Finalizada" : tarefa.etapa}</td>
@@ -172,8 +180,8 @@ export default async function ListaDeTarefas({
         </div>
         <p className="mut pequeno">
           {linhas.length} {linhas.length === 1 ? "tarefa" : "tarefas"}. Dias úteis restantes não contam fins de
-          semana, feriados nem o recesso (20/12 a 20/01). Prazo marcado como sugestão ainda não foi conferido por
-          quem tem permissão.
+          semana, feriados nem o recesso (20/12 a 20/01). Prazo marcado “conferir” ainda não foi conferido por quem tem
+          permissão. Clique no número do processo para abrir a tarefa.
         </p>
       </main>
     </>

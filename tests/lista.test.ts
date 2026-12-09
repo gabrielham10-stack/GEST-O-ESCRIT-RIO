@@ -15,6 +15,7 @@ function tarefa(campos: Partial<TarefaDaLista> & { id: string }): TarefaDaLista 
     vencimento: null,
     vencimento_sugerido: null,
     prazo_conferido: false,
+    ajuste_manual_motivo: null,
     ...campos,
   };
 }

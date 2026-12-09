@@ -85,27 +85,9 @@ export function validarNovaTarefa(
   const link = texto("link");
   if (link && !link.startsWith("https://")) erros.link = "O link deve começar com https://";
 
-  // Prazo: disponibilização e dias andam juntos (os dois ou nenhum).
-  const disponibilizacao = texto("disponibilizacao");
-  const diasTexto = texto("prazo_dias");
-  let prazoDias: number | null = null;
-  if (disponibilizacao || diasTexto) {
-    if (!disponibilizacao) {
-      erros.disponibilizacao = "Informe a data de disponibilização para o sistema calcular o prazo.";
-    } else if (!ehDataValida(disponibilizacao) || disponibilizacao < "2000-01-01" || disponibilizacao > "2100-12-31") {
-      erros.disponibilizacao = "Data inválida.";
-    }
-    if (!diasTexto) {
-      erros.prazo_dias = "Informe a quantidade de dias do prazo.";
-    } else if (!/^\d{1,3}$/.test(diasTexto) || Number(diasTexto) < 1 || Number(diasTexto) > 365) {
-      erros.prazo_dias = "Informe um número inteiro de 1 a 365.";
-    } else {
-      prazoDias = Number(diasTexto);
-    }
-  }
-
-  const contagem = texto("contagem") || "uteis";
-  if (contagem !== "uteis" && contagem !== "corridos") erros.contagem = "Escolha dias úteis ou corridos.";
+  const prazo = validarDadosPrazo(campos);
+  Object.assign(erros, prazo.erros);
+  const { disponibilizacao, prazoDias, contagem } = prazo;
 
   const responsavel = texto("responsavel");
   if (responsavel && !pode.designar) erros.responsavel = "Seu papel não permite designar tarefas.";
@@ -139,4 +121,38 @@ export function validarNovaTarefa(
       prazo_conferido: conferido,
     },
   };
+}
+
+export interface DadosPrazo {
+  disponibilizacao: string;
+  prazoDias: number | null;
+  contagem: string;
+  erros: Partial<Record<CampoNovaTarefa, string>>;
+}
+
+/** Disponibilização, dias e contagem: os dados que o banco usa para calcular o prazo. */
+export function validarDadosPrazo(campos: CamposEnviados): DadosPrazo {
+  const erros: Partial<Record<CampoNovaTarefa, string>> = {};
+  const texto = (c: CampoNovaTarefa) => (campos[c] ?? "").trim();
+  // Disponibilização e dias andam juntos (os dois ou nenhum).
+  const disponibilizacao = texto("disponibilizacao");
+  const diasTexto = texto("prazo_dias");
+  let prazoDias: number | null = null;
+  if (disponibilizacao || diasTexto) {
+    if (!disponibilizacao) {
+      erros.disponibilizacao = "Informe a data de disponibilização para o sistema calcular o prazo.";
+    } else if (!ehDataValida(disponibilizacao) || disponibilizacao < "2000-01-01" || disponibilizacao > "2100-12-31") {
+      erros.disponibilizacao = "Data inválida.";
+    }
+    if (!diasTexto) {
+      erros.prazo_dias = "Informe a quantidade de dias do prazo.";
+    } else if (!/^\d{1,3}$/.test(diasTexto) || Number(diasTexto) < 1 || Number(diasTexto) > 365) {
+      erros.prazo_dias = "Informe um número inteiro de 1 a 365.";
+    } else {
+      prazoDias = Number(diasTexto);
+    }
+  }
+  const contagem = texto("contagem") || "uteis";
+  if (contagem !== "uteis" && contagem !== "corridos") erros.contagem = "Escolha dias úteis ou corridos.";
+  return { disponibilizacao, prazoDias, contagem, erros };
 }

@@ -2,6 +2,22 @@
 
 Cada decisão importante do projeto, com data e motivo. A mais recente fica no topo.
 
+## 2026-12-09 — Tela da tarefa: abrir e editar (Fase 3, parte D2)
+
+1. **Cada papel vê só os botões que pode usar** (`src/lib/tarefas/edicao.ts`, com testes por papel):
+   estagiário muda etapa e anotações; quem tem "prazo" confere, corrige os dados do prazo e ajusta à mão;
+   quem tem "designar" troca o responsável; quem tem "finalizar" finaliza e reabre; só o sócio exclui.
+   Tarefa finalizada não se edita (só reabre). O banco continua barrando tudo por conta própria.
+2. **"Conferi" confirma exatamente a data mostrada na tela.** Se outra pessoa mudou o prazo nesse
+   meio-tempo, nada é gravado e a tela avisa. O botão traz a data ("Conferi: o prazo é DD/MM/AAAA").
+3. **Data do ajuste manual digitada como texto DD/MM/AAAA**, não no calendário do navegador, para não
+   haver troca de dia e mês em navegadores em inglês. Datas inexistentes são recusadas.
+4. **Ação negada pelo banco é detectada.** Quando as regras de acesso negam, o banco não dá erro — só não
+   altera nada; a tela confere quantas linhas mudaram e avisa "Seu papel não permite".
+5. **Mensagens da tela vêm de uma lista fixa** (código na barra de endereço), nunca texto livre nem dados
+   de clientes.
+6. **Excluir exige marcar uma confirmação**, e a exclusão fica na auditoria.
+
 ## 2026-12-09 — Teste no Supabase real e correção de "conferido por"
 
 1. **Testes no banco real são feitos dentro de um bloco desfeito no final (rollback).** Pessoas e
