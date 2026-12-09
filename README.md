@@ -1,1 +1,56 @@
-# GEST-O-ESCRIT-RIO
+# Painel de Prazos — sistema de gestão do escritório
+
+Sistema próprio do escritório para controlar intimações, prazos fatais e tarefas da equipe, com
+permissões por papel e registro de atividades que ninguém consegue apagar.
+
+As regras de trabalho do projeto estão em [CLAUDE.md](CLAUDE.md) e as decisões em [DECISOES.md](DECISOES.md).
+
+## Onde estamos
+
+| Fase | O que é | Situação |
+| --- | --- | --- |
+| 0 | Regras do escritório (papéis, fluxo, prazos) | Feita, com base no Painel de Prazos do Claude |
+| 2 | Esqueleto: projeto, cálculo de prazos e banco com permissões e auditoria | **Pronta nesta entrega** |
+| 3 | Telas: login, lista, quadro, prazos da semana, equipe, atividades | Próxima |
+| 4 | Robô do DJEN (busca diária automática) | Depois |
+| 5 | Segurança, testes finais e lançamento | Depois |
+
+### O que já existe
+
+- **Cálculo de prazos** (`src/lib/prazos/`): publicação, início e prazo fatal sugerido, em dias úteis (CPC)
+  ou corridos (CPP), com feriados, prorrogação e suspensão no recesso de 20/12 a 20/01
+  (art. 220 do CPC e art. 798-A do CPP, com a exceção de réu preso, Maria da Penha e urgentes).
+- **Banco de dados** (`supabase/migrations/`): equipe, tarefas, etiquetas, OABs monitoradas, feriados e auditoria.
+  - Papéis sócio, advogado e estagiário, com ajustes individuais por pessoa.
+  - As permissões valem no banco: estagiário não finaliza, não altera prazo, não designa e não exclui,
+    nem usando ferramentas técnicas.
+  - Toda alteração é registrada automaticamente na auditoria, com o antes e o depois; ninguém apaga.
+- **Testes automáticos** (`tests/`): 44 testes, incluindo cada regra de permissão e cada caso de prazo
+  contado à mão.
+
+## Como rodar no seu computador (opcional)
+
+Precisa do [Node.js 22](https://nodejs.org) instalado.
+
+```bash
+npm install
+npm run verificar   # confere tipos, roda os testes e monta o site
+npm run dev         # abre o sistema em http://localhost:3000
+```
+
+## Como colocar o banco no Supabase (quando for a hora)
+
+1. Crie o projeto no [Supabase](https://supabase.com) na região **South America (São Paulo)**, plano Pro.
+2. Instale a [CLI do Supabase](https://supabase.com/docs/guides/local-development/cli/getting-started) e rode,
+   na pasta do projeto:
+   ```bash
+   npx supabase login
+   npx supabase link --project-ref SEU-PROJETO
+   npx supabase db push
+   ```
+   Isso aplica as migrations de `supabase/migrations/` exatamente como foram testadas.
+3. Copie `.env.example` para `.env.local` e preencha com as chaves do projeto.
+4. Crie sua conta no sistema e rode **uma vez** o arquivo `supabase/primeiro-socio.sql` no SQL Editor,
+   com o seu e-mail.
+
+> Até a Fase 3 (telas de login) não há como usar o sistema pelo navegador; o passo 4 fica para lá.
