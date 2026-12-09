@@ -6,7 +6,7 @@ import { supabaseNoServidor } from "@/lib/supabase/servidor";
 import { ETAPAS, acoesPermitidas, ehIdValido, mensagemDoCodigo } from "@/lib/tarefas/edicao";
 import { CONTAGENS } from "@/lib/tarefas/nova";
 import { minhasPermissoes } from "@/lib/tarefas/permissoes";
-import { BotaoSair } from "../../botao-sair";
+import { Topo } from "../../topo";
 import {
   ajustarAMao,
   conferirPrazo,
@@ -61,10 +61,7 @@ function dataPorExtenso(data: string): string {
 function Estrutura({ children }: { children: ReactNode }) {
   return (
     <>
-      <div className="topo">
-        Painel de Prazos
-        <BotaoSair />
-      </div>
+      <Topo atual="tarefas" />
       <main className="conteudo">
         <p className="pequeno">
           <Link href="/">← Voltar para a lista</Link>

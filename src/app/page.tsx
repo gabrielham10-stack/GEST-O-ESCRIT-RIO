@@ -3,7 +3,7 @@ import { formatarBR } from "@/lib/prazos/datas";
 import { hojeEmFortaleza } from "@/lib/prazos/situacao";
 import { supabaseNoServidor } from "@/lib/supabase/servidor";
 import { lerFiltros, montarLista, type TarefaDaLista } from "@/lib/tarefas/lista";
-import { BotaoSair } from "./botao-sair";
+import { Topo } from "./topo";
 
 // Lista de tarefas (somente leitura nesta etapa).
 // Os dados são lidos com o login da própria pessoa: o banco (RLS) decide o que ela pode ver.
@@ -16,19 +16,10 @@ interface Pessoa {
 const COLUNAS_TAREFA =
   "id, tipo, processo, cliente, etapa, status, responsavel, vencimento, vencimento_sugerido, prazo_conferido, ajuste_manual_motivo";
 
-function Topo() {
-  return (
-    <div className="topo">
-      Painel de Prazos
-      <BotaoSair />
-    </div>
-  );
-}
-
 function Aviso({ titulo, texto }: { titulo: string; texto: string }) {
   return (
     <>
-      <Topo />
+      <Topo atual="tarefas" />
       <main className="conteudo">
         <div className="cartao">
           <h1 className="titulo">{titulo}</h1>
@@ -86,7 +77,7 @@ export default async function ListaDeTarefas({
 
   return (
     <>
-      <Topo />
+      <Topo atual="tarefas" />
       <main className="conteudo largo">
         <div className="cabecalho-lista">
           <h1 className="titulo">Tarefas</h1>

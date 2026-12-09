@@ -11,7 +11,7 @@ As regras de trabalho do projeto estão em [CLAUDE.md](CLAUDE.md) e as decisões
 | --- | --- | --- |
 | 0 | Regras do escritório (papéis, fluxo, prazos) | Feita, com base no Painel de Prazos do Claude |
 | 2 | Esqueleto: projeto, cálculo de prazos e banco com permissões e auditoria | Pronta |
-| 3 | Telas: login, lista, quadro, prazos da semana, equipe, atividades | **Em andamento**: login com MFA, lista, criar e editar tarefas prontos |
+| 3 | Telas: login, lista, quadro, prazos da semana, equipe, atividades | **Em andamento**: login com MFA, lista, criar e editar tarefas e prazos da semana prontos |
 | 4 | Robô do DJEN (busca diária automática) | Depois |
 | 5 | Segurança, testes finais e lançamento | Depois |
 
@@ -35,7 +35,8 @@ As regras de trabalho do projeto estão em [CLAUDE.md](CLAUDE.md) e as decisões
 - **Criar e editar tarefas**: nova tarefa com prévia do prazo calculado; na tela da tarefa, etapa e
   anotações, conferir o prazo, ajuste manual, designar, finalizar/reabrir e excluir — cada papel vê só
   o que pode fazer.
-- **Testes automáticos** (`tests/`): 132 testes, incluindo cada regra de permissão, o MFA no banco, cada caso
+- **Prazos da semana**: vencidos e cada dia dos próximos 7 dias, com filtro "Só os meus".
+- **Testes automáticos** (`tests/`): 136 testes, incluindo cada regra de permissão, o MFA no banco, cada caso
   de prazo contado à mão, o cálculo do banco igual ao do código em 4.368 combinações e o que cada papel
   vê na tela.
 

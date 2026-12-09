@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { supabaseNoServidor } from "@/lib/supabase/servidor";
 import { minhasPermissoes } from "@/lib/tarefas/permissoes";
-import { BotaoSair } from "../../botao-sair";
+import { Topo } from "../../topo";
 import { FormularioNovaTarefa } from "./formulario";
 
 // Tela "Nova tarefa". Os campos que a pessoa não pode usar nem aparecem; o banco barra de qualquer jeito.
@@ -15,10 +15,7 @@ export default async function NovaTarefa() {
 
   return (
     <>
-      <div className="topo">
-        Painel de Prazos
-        <BotaoSair />
-      </div>
+      <Topo atual="tarefas" />
       <main className="conteudo">
         <p className="pequeno">
           <Link href="/">← Voltar para a lista</Link>

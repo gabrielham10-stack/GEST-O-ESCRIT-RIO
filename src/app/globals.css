@@ -90,3 +90,13 @@ legend { font-weight: 700; padding: 0 6px; }
 .detalhes summary { cursor: pointer; font-weight: 600; color: var(--bar); margin-bottom: 8px; }
 .botao.secundario { background: var(--card); color: var(--ink); border: 1px solid var(--ln); }
 .botao.perigo { background: #a61b1b; }
+
+/* Menu e prazos da semana */
+.menu { display: inline-flex; gap: 4px; margin-left: 24px; font-size: 15px; font-weight: 400; }
+.menu a { color: #fff; text-decoration: none; padding: 4px 10px; border-radius: 4px; opacity: .85; }
+.menu a.ativo, .menu a:hover { background: rgba(255,255,255,.15); opacity: 1; }
+.dia { padding-top: 12px; padding-bottom: 12px; }
+.itens { margin: 0; padding-left: 18px; }
+.itens li { margin: 4px 0; }
+.sugestao.inline { display: inline; margin-left: 6px; }
+.sem-margem { margin: 0; }

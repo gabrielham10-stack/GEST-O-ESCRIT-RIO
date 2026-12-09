@@ -2,6 +2,15 @@
 
 Cada decisão importante do projeto, com data e motivo. A mais recente fica no topo.
 
+## 2026-12-09 — Prazos da semana (Fase 3)
+
+1. **Janela de 7 dias corridos, contando hoje**, mais todos os vencidos (de qualquer data) no topo.
+   Dias sem prazo aparecem como "Nenhum prazo", para mostrar que o dia está livre; fins de semana e
+   feriados são indicados.
+2. **Só tarefas abertas.** Prazo não conferido aparece com "conferir"; ajuste manual, com "ajustado à mão".
+3. **Filtro "Só os meus"** (tarefas em que a pessoa é responsável).
+4. **Menu no topo** (Tarefas / Prazos da semana) compartilhado pelas telas internas (`src/app/topo.tsx`).
+
 ## 2026-12-09 — Tela da tarefa: abrir e editar (Fase 3, parte D2)
 
 1. **Cada papel vê só os botões que pode usar** (`src/lib/tarefas/edicao.ts`, com testes por papel):
