@@ -89,3 +89,23 @@ npm run dev         # abre o sistema em http://localhost:3000
      às 12:30 (Fortaleza), rodando em São Paulo, porque o DJEN bloqueia acessos de fora do Brasil.
    - Cadastre as OABs na tela **OABs monitoradas**. A faixa no topo das telas mostra a última busca
      e fica vermelha se algo der errado.
+
+## Como colocar o site no ar (Vercel)
+
+O site roda na Vercel; os dados e o robô ficam no Supabase. O servidor do site fica em Portland, EUA
+(`vercel.json`, região `pdx1`), perto do banco (Oregon), para as telas abrirem rápido.
+
+1. Entre em [vercel.com](https://vercel.com) com a sua conta do GitHub (plano **Hobby**, gratuito, enquanto
+   o uso for pessoal; **Pro** quando a equipe começar a usar — os termos do gratuito proíbem uso comercial).
+2. **Add New → Project** → escolha o repositório `GEST-O-ESCRIT-RIO` → **Import**.
+3. Antes de clicar em **Deploy**, abra **Environment Variables** e cadastre (valores em
+   Supabase → Project Settings → API):
+   - `NEXT_PUBLIC_SUPABASE_URL` = `https://SEU-PROJETO.supabase.co`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` = a chave **anon / public** (nunca a `service_role`)
+4. Clique em **Deploy**. Ao terminar, a Vercel mostra o endereço do site (algo como
+   `https://gest-o-escrit-rio.vercel.app`).
+5. No Supabase, em **Authentication → URL Configuration**, troque o **Site URL** pelo endereço do site.
+6. Abra o site, entre com e-mail, senha e código do aplicativo autenticador, e cadastre as OABs em
+   **OABs monitoradas**.
+
+A Vercel publica de novo sozinha a cada mudança aprovada na branch `main`.
